@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#173e38">
   <meta name="description" content="A private food and fitness journal with offline workout and nutrition insights.">
-  <title>Tallysprig V8.3.5 — Food, Fitness & Insights</title>
+  <title>Tallysprig V8.3.9 — Food, Fitness & Insights</title>
   <script>
     try { if (JSON.parse(localStorage.getItem('tallysprig_preferences_v5')||'{}').theme==='dark') document.documentElement.dataset.theme='dark'; } catch (_) {}
   </script>
@@ -1050,8 +1050,62 @@ html.default-mode .activity-energy-summary{background:linear-gradient(120deg,#e1
 html.default-mode .activity-energy-summary .activity-energy-copy span,html.default-mode .activity-energy-summary .activity-energy-note{color:#526a61}
 html.default-mode .activity-energy-summary .activity-energy-link{color:#205c54}
 html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
+/* V8.3.8: Dark-Default Fitness journal contrast correction.
+   Default's pastel card stays light even when the app theme is dark,
+   so headings/field labels must not inherit the light-on-dark theme colors. */
+html[data-theme="dark"].default-mode .activity-energy-panel h2,
+html[data-theme="dark"].default-mode .activity-energy-panel .activity-energy-list-title,
+html[data-theme="dark"].default-mode .activity-energy-panel .activity-energy-form .field label {
+  color:#214a3c !important;
+}
+html[data-theme="dark"].default-mode .activity-energy-panel .activity-energy-list-title small {
+  color:#4c685f !important;
+}
+html[data-theme="dark"].default-mode .activity-energy-panel .activity-energy-toggle {
+  background:rgba(255,255,255,.74);
+  border-color:#b6dccb;
+  color:#214a3c;
+}
+html[data-theme="dark"].default-mode .activity-energy-panel .activity-energy-toggle strong {
+  color:#214a3c !important;
+}
+
 @media(max-width:540px){.activity-energy-summary{grid-template-columns:auto minmax(0,1fr);gap:9px;padding:15px}.activity-energy-value{grid-column:2;font-size:18px}.activity-energy-note{grid-column:1 / -1}.activity-energy-form{grid-template-columns:1fr}.activity-energy-description{grid-column:1}.activity-energy-entry{flex-wrap:wrap}.activity-energy-actions{margin-left:auto}}
 
+
+/* V8.3.8: uniform navigation, readable arrows, consistent touch alignment. */
+.ts-page-back { display:flex; align-items:center; margin:0 0 16px; min-height:42px; }
+.fx-editor-top {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;}
+.fx-editor-top .ts-page-back {margin:0;}
+.ts-back-button { display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  border:1px solid var(--line); border-radius:12px; padding:10px 15px; min-height:42px;
+  background:var(--paper); color:var(--ink); font:inherit; font-weight:820; font-size:12px;
+  text-align:center; cursor:pointer; line-height:1.25; }
+.ts-back-button:hover { border-color:var(--green); }
+.ts-back-button:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+.ts-back-button .ts-back-icon {display:block; flex:0 0 18px; width:18px; height:18px; vertical-align:middle; }
+.ts-arrow-button:not(.history-row) { display:inline-flex; align-items:center; justify-content:center; gap:.32em; }
+.ts-arrow-button .ts-arrow-glyph {display:inline-grid; place-items:center; line-height:1;
+  align-self:center; vertical-align:middle; flex-shrink:0; transform:translateY(-.06em); }
+.date-switch button.ts-arrow-button,.fx-nudge button.ts-arrow-button {display:grid;place-items:center;}
+html.default-mode .ts-back-button {background:linear-gradient(115deg,var(--paper),color-mix(in srgb,var(--paper) 78%,#a2e8c6 22%));}
+html.default-mode .ts-back-button:hover {box-shadow:0 4px 14px rgba(42,120,88,.14)}
+@media(max-width:650px){ .ts-page-back {margin-bottom:14px;} .ts-back-button{min-height:46px;padding:11px 14px;font-size:13px;} }
+
+
+/* V8.3.8: individual set-comment choices when saving a Workout Bank template. */
+.fx-bank-comment-actions{display:flex;align-items:center;gap:9px;margin:13px 0 10px}
+.fx-bank-comment-list{display:grid;gap:9px;max-height:min(42vh,380px);overflow:auto;padding:2px 4px 7px 1px;overscroll-behavior:contain}
+.fx-bank-comment-item{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:13px;cursor:pointer;min-height:62px;overflow-wrap:anywhere}
+.fx-bank-comment-item input{width:21px;height:21px;min-width:21px;accent-color:#358c68;margin:1px 0 0}
+.fx-bank-comment-item span{display:grid;gap:6px;min-width:0;flex:1}
+.fx-bank-comment-item strong{font-size:13px;line-height:1.4}
+.fx-bank-comment-item small{display:block;font-size:12px;line-height:1.5;white-space:pre-wrap;color:var(--muted)}
+.fx-bank-comment-item:has(input:checked){outline:2px solid #5ab895;outline-offset:-1px}
+html.default-mode .modal .fx-bank-comment-item{background:var(--paper);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"].default-mode #modalDialog .fx-help{color:#c3dbd0!important}
+html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!important}
+@media(max-width:480px){.fx-bank-comment-list{max-height:36vh}.fx-bank-comment-item{padding:13px 10px}.fx-bank-comment-item input{width:24px;height:24px;min-width:24px}}
 </style>
 </head>
 <body>
@@ -1078,7 +1132,7 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
       <button class="side-link" data-view="insights"><span class="nav-icon">✦</span> Insights</button>
       <button class="side-link" data-view="about"><span class="nav-icon">⚙</span> Settings &amp; data</button>
     </nav></div>
-    <div class="sidebar-bottom"><span class="side-tag">Tallysprig V8.3.5 · Private by design</span><div>Your journal and V8 insights stay on this device. No account required.</div></div>
+    <div class="sidebar-bottom"><span class="side-tag">Tallysprig V8.3.9 · Private by design</span><div>Your journal and V8 insights stay on this device. No account required.</div></div>
   </aside>
   <main id="main-content" aria-live="polite"></main>
   <aside class="right-panel" aria-label="Quick food search">
@@ -1267,6 +1321,26 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
   let store; try { store={...DEFAULT,...JSON.parse(localStorage.getItem(KEY)||'{}')}; if(!Array.isArray(store.entries)||!Array.isArray(store.customFoods)||!Array.isArray(store.favorites))throw Error('Invalid data'); }catch(e){store=structuredClone(DEFAULT)}
   if(!Number.isFinite(store.energyReference)||store.energyReference<=0||store.energyReference>20000)store.energyReference=null;
   let selectedDate=localISO(new Date()),view='today',category='All',libQuery='',quickQuery='',chosenFood=null,chosenMeal='Breakfast',editingEntryId=null,editingCustomId=null,pendingRemovalId=null,toastTimer;
+  const viewReturnStack=[];
+  const viewLabels={today:'Today',history:'History',foods:'Food Library',fitness:'Fitness',insights:'Insights',about:'Settings'};
+  function navigateView(target){if(target!==view){viewReturnStack.push(view);if(viewReturnStack.length>20)viewReturnStack.shift();}view=target;}
+  function viewBackTarget(){return [...viewReturnStack].reverse().find(v=>v!==view)|| (view==='today'?null:'today');}
+  function viewBackBar(){const dest=viewBackTarget();return dest?`<div class="ts-page-back"><button type="button" class="ts-back-button" data-action="viewback" aria-label="Back to ${esc(viewLabels[dest]||'Today')}">${tsBackIcon()}<span>Back to ${esc(viewLabels[dest]||'Today')}</span></button></div>`:'';}
+  function goBackView(){let dest;while(viewReturnStack.length){dest=viewReturnStack.pop();if(dest!==view)break;dest=null;}dest=dest||'today';view=dest;if(view==='fitness'){fxScreen='home';fxEditingId=null;fxReturnStack.length=0;}render();window.scrollTo(0,0);}
+  function tsBackIcon(){return '<svg class="ts-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m0 0 7-7m-7 7 7 7"/></svg>';}
+  // Wrap arrow glyphs in buttons so their baseline does not sit below the text.
+  function centerButtonArrows(root){
+    if(!root)return;const re=/([←→↑↓‹›↗↙])/g;
+    for(const button of root.querySelectorAll('button')){
+      const nodes=[...button.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE&&/[←→↑↓‹›↗↙]/.test(n.nodeValue));
+      if(!nodes.length)continue;
+      button.classList.add('ts-arrow-button');
+      for(const node of nodes){const fragment=document.createDocumentFragment();for(const token of node.nodeValue.split(re)){
+        if(!token)continue;if(/^[←→↑↓‹›↗↙]$/.test(token)){const span=document.createElement('span');span.className='ts-arrow-glyph';span.setAttribute('aria-hidden','true');span.textContent=token;fragment.append(span);}else fragment.append(document.createTextNode(token));
+      }node.replaceWith(fragment);}
+    }
+  }
+
   let scanner=null,scannerStarting=false,scannerHandling=false,barcodeRequestSeq=0,activeProduct=null,scanLibraryPromise=null;
   function localISO(d){let y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
   function dateObj(s){return new Date(s+'T12:00:00')}
@@ -1585,6 +1659,37 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
   }
   let fitness=emptyFitness();try{const raw=localStorage.getItem(FITNESS_KEY);if(raw)fitness=normalizeFitness(JSON.parse(raw))}catch(_){fitness=emptyFitness()}
   let fxScreen='home',fxEditingId=null,fxSearch='',fxMuscle='All',fxCustomId=null,fxHistoryDate='';
+  const fxReturnStack=[];
+  const fxScreenLabels={home:'Fitness Overview',history:'Workout History',bank:'Workout Bank',library:'Exercise Library',editor:'Workout Editor'};
+  function fxNavigate(screen,{editId=null,fromEditor=false}={}){
+    if(screen!==fxScreen){fxReturnStack.push({screen:fxScreen,editingId:fxEditingId});if(fxReturnStack.length>20)fxReturnStack.shift();}
+    fxScreen=screen;
+    if(screen==='editor')fxEditingId=editId;
+    else if(!(screen==='library'&&fromEditor))fxEditingId=null;
+    render();
+    // A newly opened Fitness section must begin at its own header. Otherwise
+    // the restored scroll position can hide its Back button above the viewport.
+    window.scrollTo(0,0);
+  }
+  function fxBackDestination(){
+    const prev=fxReturnStack[fxReturnStack.length-1];
+    if(prev&&(prev.screen!=='editor'||fitness.sessions.some(w=>w.id===prev.editingId)||fitness.bank.some(w=>w.id===prev.editingId)))return prev.screen;
+    if(fxScreen==='editor')return editingWorkout()?.status==='bank'?'bank':editingWorkout()?.status==='complete'?'history':'home';
+    return 'home';
+  }
+  function fxBackButton(){
+    if(fxScreen==='home')return '';
+    const dest=fxBackDestination();
+    return `<div class="ts-page-back"><button type="button" class="ts-back-button" data-action="fxback" aria-label="Back to ${esc(fxScreenLabels[dest]||'Fitness Overview')}">${tsBackIcon()}<span>Back to ${esc(fxScreenLabels[dest]||'Fitness Overview')}</span></button></div>`;
+  }
+  function fxBack(){
+    let prior=null;
+    while(fxReturnStack.length){const candidate=fxReturnStack.pop();if(candidate.screen==='editor'&&!fitness.sessions.some(w=>w.id===candidate.editingId)&&!fitness.bank.some(w=>w.id===candidate.editingId))continue;prior=candidate;break;}
+    const fallback=fxScreen==='editor'&&editingWorkout()?.status==='bank'?'bank':fxScreen==='editor'&&editingWorkout()?.status==='complete'?'history':'home';
+    fxScreen=prior?.screen||fallback;fxEditingId=(fxScreen==='editor'||fxScreen==='library')?(prior?.editingId||null):null;render();window.scrollTo(0,0);
+  }
+  function fxResetNavigation(){fxReturnStack.length=0;fxScreen='home';fxEditingId=null;}
+
   let fxRestTimer=null,fxRestTicker=null,fxPRTimeout=null,fxAudioContext=null;
   // Web Audio uses short, synthesized chimes: no external media, licensing or requests.
   // Audio playback in mobile browsers requires an earlier user interaction; starting
@@ -1636,7 +1741,7 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
     else if(fxScreen==='library')content=renderFxLibrary();
     else content=renderFxHome();
     const v83Fit=prefs.uiMode==='default'&&fxScreen==='home'?`<section class="v83-fitness-banner" aria-label="Fitness overview"><div><span class="v83-kicker">✦ FITNESS STUDIO</span><strong>Make every move count.</strong><p>Strength, cardio, and your training history, all in one place.</p><div class="v83-chips"><span>◆ STRENGTH</span><span>◉ CARDIO</span><span>✦ PROGRESS</span></div></div><div class="v83-fitness-art" aria-hidden="true">✳</div></section>`:'';
-    return fxHeading('Your workouts.','Your strength and cardio training journal.')+fxNav()+v83Fit+content;
+    return fxHeading('Your workouts.','Your strength and cardio training journal.')+fxBackButton()+fxNav()+v83Fit+content;
   }
   function renderActivityEnergyLog(){
     const entries=[...fitness.energyEntries].sort((a,b)=>b.date.localeCompare(a.date));
@@ -1706,37 +1811,53 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
       <section class="fx-panel"><h2>Weight unit</h2><div class="fx-rowgap"><button class="theme-option" data-action="fxunit" data-unit="lb" aria-pressed="${fitness.unit==='lb'}">Pounds (lb)</button><button class="theme-option" data-action="fxunit" data-unit="kg" aria-pressed="${fitness.unit==='kg'}">Kilograms (kg)</button></div><p class="fx-help">Weights are stored in kilograms internally. Switching units changes their display, not the stored weight.</p></section>`;
   }
   function renderFxBank(){return `<section class="fx-panel"><div class="section-row"><h2>Workout Bank</h2><span class="fx-pill">${fitness.bank.length} template${fitness.bank.length===1?'':'s'}</span></div>
-    <p class="fx-help">Store reusable workout plans here—even with no sets completed. Saving a new template clears logged actual results and comments, but keeps exercises, planned targets, order, and rest settings. Bank templates are not counted as completed sessions.</p>
+    <p class="fx-help">Save reusable workout plans without changing the original workout. Choose which individual set comments to keep in the template; unselected comments stay in the original. Actual results are never copied, while planned targets, order, and rest settings stay. Saved comments carry forward when you use or schedule the template. Bank templates are not counted as completed sessions.</p>
     ${fitness.bank.length?fitness.bank.map(w=>`<div class="fx-bank-card"><div><span class="fx-bank-tag">Saved plan</span><b>${esc(w.title)}</b><small>${w.exercises.length} exercise${w.exercises.length===1?'':'s'} · ${w.exercises.reduce((n,x)=>n+x.sets.length,0)} planned sets / intervals</small></div><div class="fx-actions"><button data-action="fxbankuse" data-id="${esc(w.id)}">Use today</button><button data-action="fxbankplan" data-id="${esc(w.id)}">Schedule</button><button data-action="fxbankedit" data-id="${esc(w.id)}">Edit</button><button class="fx-danger" data-action="fxbankdelete" data-id="${esc(w.id)}">Delete</button></div></div>`).join(''):'<div class="empty-state">No workouts in the bank yet. Open a workout and select “Save to Workout Bank.” You don’t need to complete a single set.</div>'}
     <p class="fx-help">Bank workouts are stored on this device and included in full JSON backups.</p></section>`;}
-  // Workout Bank stores templates separately, never completed workouts or workout-history events.
-  function fxPlanCopy(source,status,date){return {id:idFitness('w'),date,title:source.title,notes:source.notes||'',status,exercises:source.exercises.map(ex=>({
+  // Workout Bank stores templates separately; original sessions, results, and comments are never modified.
+  // A saved template's selected comments are intentionally reusable; ordinary session copies still start blank.
+  function fxPlanCopy(source,status,date,selectedBankComments=null){return {id:idFitness('w'),date,title:source.title,notes:source.notes||'',status,exercises:source.exercises.map((ex,ei)=>({
     id:idFitness('x'),exerciseId:ex.exerciseId,name:ex.name,equipment:ex.equipment,trackingType:ex.trackingType||'strength',restSeconds:ex.restSeconds??null,
-    sets:ex.sets.map(set=>({id:idFitness('s'),type:set.type,done:false,comment:'',restSeconds:set.restSeconds??null,prNotified:[],
+    sets:ex.sets.map((set,si)=>({id:idFitness('s'),type:set.type,done:false,
+      comment:(source.status==='bank'||selectedBankComments?.has(`${ei}:${si}`))?(set.comment||''):'',
+      restSeconds:set.restSeconds??null,prNotified:[],
       targetWeightKg:set.targetWeightKg??set.actualWeightKg??null,targetReps:set.targetReps??set.actualReps??null,actualWeightKg:null,actualReps:null,
       targetMinutes:set.targetMinutes??set.actualMinutes??null,targetMiles:set.targetMiles??set.actualMiles??null,actualMinutes:null,actualMiles:null}))}))};}
+  function fxCommitBank(source,selectedComments){
+    if(!source||source.status==='bank'||fitness.bank.length>=1000){showToast('Unable to save the bank template.');return}
+    // Do not remove a draft, history entry, comment, or completed set when saving a template.
+    // Only the newly created template omits unselected comments and actual values.
+    const template=fxPlanCopy(source,'bank',source.date,selectedComments);
+    fitness.bank.push(template);
+    if(!saveFitness()){fitness.bank.pop();return}
+    closeModal();fxEditingId=null;fxScreen='bank';render();window.scrollTo(0,0);showToast('Bank template saved. Original workout and comments kept.');
+  }
   function fxSaveToBank(id){const source=editingWorkout();if(!source||source.id!==id)return;
     if(fitness.bank.length>=1000){showToast('Workout Bank is full.');return}
-    if(source.status==='bank'){fxScreen='bank';fxEditingId=null;render();return}
-    const isDraft=source.status==='draft',hasResults=source.exercises.some(ex=>ex.sets.some(s=>s.done));
-    if(isDraft&&!hasResults&&!confirm('Save this unfinished workout as a reusable bank template? Planned values will be kept; actual entries and comments will not be copied. The unfinished draft will be removed.'))return;
-    const template=fxPlanCopy(source,'bank',source.date);
-    // For workouts with completed sets, preserve the original session instead of discarding any results.
-    fitness.bank.push(template);
-    if(isDraft&&!hasResults)fitness.sessions=fitness.sessions.filter(w=>w.id!==source.id);
-    if(!saveFitness()){
-      fitness.bank=fitness.bank.filter(w=>w.id!==template.id);
-      if(isDraft&&!hasResults)fitness.sessions.push(source);
-      return;
-    }
-    fxEditingId=null;fxScreen='bank';render();showToast('Workout added to the bank.');}
+    if(source.status==='bank'){fxScreen='bank';fxEditingId=null;render();window.scrollTo(0,0);return}
+    const comments=[];
+    source.exercises.forEach((ex,ei)=>ex.sets.forEach((set,si)=>{
+      if(set.comment?.trim())comments.push({key:`${ei}:${si}`,exercise:ex.name,setIndex:si,cardio:isCardio(ex),comment:set.comment});
+    }));
+    if(!comments.length){fxCommitBank(source,new Set());return}
+    openModal(`<div class="modal-header"><h3 id="modalTitle">Save comments to Workout Bank?</h3><button class="modal-close" data-action="close" aria-label="Close">×</button></div>
+      <p class="fx-help">Choose <strong>each comment</strong> you want to reuse in the saved bank template. Unchecked comments are omitted from the template, not deleted from your workout. Your original workout and all its comments stay untouched.</p>
+      <div class="fx-rowgap fx-bank-comment-actions"><button type="button" class="fx-mini-button" data-action="fxbankselectall">Select all</button><button type="button" class="fx-mini-button" data-action="fxbankselectnone">Clear all</button></div>
+      <div class="fx-bank-comment-list" role="group" aria-label="Comments to preserve in the Workout Bank">${comments.map((c,i)=>`<label class="fx-bank-comment-item" for="fxBankComment${i}"><input type="checkbox" id="fxBankComment${i}" data-fx-bank-keep-comment="${c.key}"><span><strong>${esc(c.exercise)} · ${c.cardio?'Interval':'Set'} ${c.setIndex+1}</strong><small>${esc(c.comment)}</small></span></label>`).join('')}</div>
+      <p class="fx-help">Only selected comments carry into future workouts made from this template. Logged actual results do not transfer. Full JSON backups include the saved comments.</p>
+      <div class="dialog-actions"><button type="button" class="button-secondary" data-action="close">Cancel</button><button type="button" class="button-primary" data-action="fxconfirmbank" data-id="${esc(source.id)}">Save bank template</button></div>`);
+  }
+  function fxConfirmBank(id){const source=editingWorkout();if(!source||source.id!==id)return;
+    const selected=new Set([...document.querySelectorAll('[data-fx-bank-keep-comment]:checked')].map(el=>el.dataset.fxBankKeepComment));
+    fxCommitBank(source,selected);
+  }
   function fxBankUse(id,scheduled=false){const template=fitness.bank.find(w=>w.id===id);if(!template)return;
     if(!scheduled&&activeWorkout()){showToast('Finish, bank, or discard your unfinished workout before starting another.');return}
     if(scheduled){fxCopyModal(id);return}
     if(fitness.sessions.length>=10000){showToast('Workout storage is full.');return}
     const newWorkout=fxPlanCopy(template,'draft',localISO(new Date()));fitness.sessions.push(newWorkout);
     if(!saveFitness()){fitness.sessions.pop();return}
-    fxEditingId=newWorkout.id;fxScreen='editor';render();showToast('Workout started from your bank.');}
+    fxNavigate('editor',{editId:newWorkout.id});showToast('Workout started from your bank.');}
   function fxDeleteBank(id){const template=fitness.bank.find(x=>x.id===id);if(!template||!confirm(`Delete “${template.title}” from Workout Bank? Existing and completed workouts will stay untouched.`))return;
     fitness.bank=fitness.bank.filter(x=>x.id!==id);if(fxEditingId===id){fxEditingId=null;fxScreen='bank'}saveFitness();render();showToast('Bank template deleted.');}
   function fxPriorBest(w,ex,set,metric){let max=null;
@@ -1775,13 +1896,13 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
     return `<section class="fx-panel"><div class="section-row"><h2>Exercise library</h2><button class="button-secondary" data-action="fxcustom">＋ Custom exercise</button></div><input class="fx-search" id="fxExerciseSearch" type="search" placeholder="Search exercises..." value="${esc(fxSearch)}" aria-label="Search exercise library"><div class="fx-rowgap">${['All','Favorites',...MUSCLES].map(k=>`<button class="filter ${fxMuscle===k?'active':''}" data-action="fxmuscle" data-muscle="${esc(k)}">${k==='Favorites'?'★ Favorites':esc(k)}</button>`).join('')}</div><div id="fxExerciseResults">${fxLibraryResults(x)}</div></section>`;
   }
   function fxLibraryResults(list){const draft=editingWorkout()||activeWorkout();return list.length?list.map(x=>`<div class="fx-item"><div><b>${esc(x.name)}</b><small>${esc(x.equipment)} · ${esc(x.muscle)}${x.custom?' · Your exercise':''}</small></div><div class="fx-actions">${fxFavoriteButton(x.id,x.name)}${draft?`<button data-action="fxaddexercise" data-id="${esc(x.id)}">Add +</button>`:''}${x.custom?`<button data-action="fxcustom" data-id="${esc(x.id)}">Edit</button><button class="fx-danger" data-action="fxdeletecustom" data-id="${esc(x.id)}">Delete</button>`:''}</div></div>`).join(''):`<div class="empty-state">${fxMuscle==='Favorites'?"No favorite exercises yet. Use an exercise’s Actions to select ☆ Favorite.":"No matching exercises. You can create one."}</div>`}
-  function refreshExerciseResults(){const r=document.getElementById('fxExerciseResults');if(r){r.innerHTML=fxLibraryResults(fxFilteredExercises());if(prefs.simpleMode)r.querySelectorAll('.fx-item').forEach((row,i)=>simpleFoldControls(row,'library-item-'+i,'Show actions'));}}
-  function renderFxEditor(w){return `<div class="fx-rowgap" style="margin:0 0 12px"><button class="button-secondary" data-action="fxnav" data-screen="${w.status==='bank'?'bank':'home'}">← ${w.status==='bank'?'Workout Bank':'Fitness home'}</button><span class="fx-pill">${w.status==='draft'?'Unfinished · autosaved':w.status==='planned'?'Scheduled plan · autosaved':w.status==='bank'?'Workout Bank template · autosaved':'Editing completed session · autosaved'}</span></div>
+  function refreshExerciseResults(){const r=document.getElementById('fxExerciseResults');if(r){r.innerHTML=fxLibraryResults(fxFilteredExercises());centerButtonArrows(r);if(prefs.simpleMode)r.querySelectorAll('.fx-item').forEach((row,i)=>simpleFoldControls(row,'library-item-'+i,'Show actions'));}}
+  function renderFxEditor(w){return `<div class="fx-editor-top">${fxBackButton()}<span class="fx-pill">${w.status==='draft'?'Unfinished · autosaved':w.status==='planned'?'Scheduled plan · autosaved':w.status==='bank'?'Workout Bank template · autosaved':'Editing completed session · autosaved'}</span></div>
     <section class="fx-panel"><div class="fx-fields"><div class="fx-field"><label for="fxWorkoutTitle">Workout name</label><input class="fx-title-input" type="text" id="fxWorkoutTitle" data-fx-field="title" maxlength="100" value="${esc(w.title)}"></div>${w.status==='bank'?'':`<div class="fx-field"><label for="fxWorkoutDate">Date</label><input class="fx-entry-field" type="date" id="fxWorkoutDate" data-fx-field="date" value="${esc(w.date)}"></div>`}</div>
     <div class="fx-field"><label for="fxWorkoutNotes">Session notes (optional)</label><textarea class="fx-note" id="fxWorkoutNotes" data-fx-field="notes" maxlength="1200" placeholder="How did the session feel?">${esc(w.notes)}</textarea></div>
     <p class="fx-help">Strength sets use weight and reps. Cardio intervals use time (minutes) and distance (miles). Plan a target, then record actual results separately. All numbers are optional; blank values remain unrecorded. Add optional notes and rest times as needed.</p><p class="fx-reorder-tip">⠿ Drag an exercise or set by its grip, or tap ↑ ↓ for one-position moves. Keyboard: focus a grip and press ↑ or ↓. Your order saves automatically.</p></section>
     ${w.exercises.map((x,ei)=>renderFxExerciseBlock(x,ei)).join('')}
-    <div class="fx-rowgap"><button class="button-secondary" data-action="fxpick">＋ Add exercise</button>${w.status==='bank'?`<button class="button-primary" data-action="fxnav" data-screen="bank">✓ Done editing bank plan</button><button class="button-secondary fx-danger-button" data-action="fxbankdelete" data-id="${esc(w.id)}">Delete from bank</button>`:`${w.status==='draft'?'<button class="button-primary" data-action="fxfinish">✓ Finish workout</button>':w.status==='planned'?'<button class="button-primary" data-action="fxstartplanned" data-id="'+esc(w.id)+'">Start this workout</button>':'<button class="button-primary" data-action="fxsavedone">✓ Done editing</button>'}<button class="button-secondary" data-action="fxsavebank" data-id="${esc(w.id)}">☆ Save to Workout Bank</button><button class="button-secondary" data-action="fxcopy" data-id="${esc(w.id)}">Copy to another day</button><button class="button-secondary" data-action="fxnav" data-screen="home">Keep for later</button><button class="button-secondary fx-danger-button" data-action="fxdelete" data-id="${esc(w.id)}">${w.status==='draft'?'Discard workout':'Delete workout'}</button>`}</div><p class="fx-help" style="margin:13px 0">Your progress is autosaved. Copied sessions keep the plan but start with no actual results.</p>`}
+    <div class="fx-rowgap"><button class="button-secondary" data-action="fxpick">＋ Add exercise</button>${w.status==='bank'?`<button class="button-primary" data-action="fxnav" data-screen="bank">✓ Done editing bank plan</button><button class="button-secondary fx-danger-button" data-action="fxbankdelete" data-id="${esc(w.id)}">Delete from bank</button>`:`${w.status==='draft'?'<button class="button-primary" data-action="fxfinish">✓ Finish workout</button>':w.status==='planned'?'<button class="button-primary" data-action="fxstartplanned" data-id="'+esc(w.id)+'">Start this workout</button>':'<button class="button-primary" data-action="fxsavedone">✓ Done editing</button>'}<button class="button-secondary" data-action="fxsavebank" data-id="${esc(w.id)}">☆ Save to Workout Bank</button><button class="button-secondary" data-action="fxcopy" data-id="${esc(w.id)}">Copy to another day</button><button class="button-secondary" data-action="fxnav" data-screen="home">Keep for later</button><button class="button-secondary fx-danger-button" data-action="fxdelete" data-id="${esc(w.id)}">${w.status==='draft'?'Discard workout':'Delete workout'}</button>`}</div><p class="fx-help" style="margin:13px 0">Your progress is autosaved. Copies start without actual results; bank templates can also carry selected set comments.</p>`}
   function fxTotals(x){
     if(isCardio(x)){
       const done=x.sets.filter(s=>s.done).length;
@@ -1991,11 +2112,11 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
   }
   function renderFxDetails(w){return `<section class="fx-panel"><h2>${esc(w.title)}</h2><p class="fx-meta">${esc(prettyDate(w.date))} · ${w.status==='planned'?'Planned':w.status==='complete'?'Completed':'Unfinished'} · ${w.exercises.length} exercises</p>${w.notes?`<p class="fx-help">${esc(w.notes)}</p>`:''}
     ${w.exercises.map(x=>`<div class="fx-item" style="display:block"><b>${esc(x.name)}</b><small>${esc(x.equipment)}</small>${x.sets.map(s=>fxSetDescription(s,x)).join('')||'<p class="fx-meta">No sets planned</p>'}</div>`).join('')}</section>`}
-  function fxStart(){const draft=activeWorkout();if(draft){fxEditingId=draft.id;fxScreen='editor';render();return}
-    const w={id:idFitness('w'),date:localISO(new Date()),title:'New workout',notes:'',status:'draft',exercises:[]};fitness.sessions.push(w);if(!saveFitness()){fitness.sessions.pop();return}fxEditingId=w.id;fxScreen='editor';render();}
+  function fxStart(){const draft=activeWorkout();if(draft){fxNavigate('editor',{editId:draft.id});return}
+    const w={id:idFitness('w'),date:localISO(new Date()),title:'New workout',notes:'',status:'draft',exercises:[]};fitness.sessions.push(w);if(!saveFitness()){fitness.sessions.pop();return}fxNavigate('editor',{editId:w.id});}
   function fxNewSet(){return {id:idFitness('s'),targetWeightKg:null,targetReps:null,actualWeightKg:null,actualReps:null,targetMinutes:null,actualMinutes:null,targetMiles:null,actualMiles:null,type:'work',done:false,comment:'',restSeconds:null}}
   function fxAddExercise(id){const w=editingWorkout()||activeWorkout(),x=getFitnessExercise(id);if(!w||!x)return;if(w.exercises.length>=60){showToast('Maximum 60 exercises per workout.');return}
-    const fresh={id:idFitness('x'),exerciseId:x.id,name:x.name,equipment:x.equipment,trackingType:x.muscle==='Cardio'?'cardio':'strength',restSeconds:null,sets:[fxNewSet()]};w.exercises.push(fresh);simpleOpen.add('exercise-'+fresh.id);simpleOpen.add('set-'+fresh.id+'-'+fresh.sets[0].id);saveFitness();fxEditingId=w.id;fxScreen='editor';render();}
+    const fresh={id:idFitness('x'),exerciseId:x.id,name:x.name,equipment:x.equipment,trackingType:x.muscle==='Cardio'?'cardio':'strength',restSeconds:null,sets:[fxNewSet()]};w.exercises.push(fresh);simpleOpen.add('exercise-'+fresh.id);simpleOpen.add('set-'+fresh.id+'-'+fresh.sets[0].id);saveFitness();if(fxReturnStack[fxReturnStack.length-1]?.screen==='editor')fxReturnStack.pop();fxEditingId=w.id;fxScreen='editor';render();}
   function fxFindSet(target){const w=editingWorkout();const ex=w?.exercises.find(x=>x.id===target.dataset.ex);return ex?.sets.find(s=>s.id===target.dataset.set)}
   function onFitnessInput(el){const w=editingWorkout();if(!w)return;const field=el.dataset.fxField;
     if(['title','date','notes'].includes(field)){
@@ -2064,7 +2185,7 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
   }
   function fxCopyModal(id){const w=fitness.sessions.find(w=>w.id===id)||fitness.bank.find(w=>w.id===id);if(!w)return;
     const defaultDate=addDays(w.date,7);
-    openModal(`<div class="modal-header"><h3 id="modalTitle">Copy workout to a day</h3><button class="modal-close" data-action="close" aria-label="Close">×</button></div><p class="fx-help">Copy the exercises, planned sets, target weight/reps or time/miles from <strong>${esc(w.title)}</strong>. Actual results and set comments will start blank; rest-time preferences will be copied. The original workout will not be changed.</p><div class="field"><label for="fxCopyDate">New workout date</label><input id="fxCopyDate" class="fx-entry-field" type="date" value="${esc(validDate(defaultDate)?defaultDate:localISO(new Date()))}" required></div><p class="fx-copy-message">The copy will be saved as a <strong>planned</strong> workout, not a completed one. You can open and start it on that day.</p><div class="dialog-actions"><button class="button-secondary" data-action="close">Cancel</button><button class="button-primary" data-action="fxconfirmcopy" data-id="${esc(w.id)}">Copy workout</button></div>`);
+    openModal(`<div class="modal-header"><h3 id="modalTitle">Copy workout to a day</h3><button class="modal-close" data-action="close" aria-label="Close">×</button></div><p class="fx-help">Copy the exercises, planned sets, target weight/reps or time/miles from <strong>${esc(w.title)}</strong>. Actual results always start blank. ${w.status==='bank'?'Comments saved in the Workout Bank template will be copied too.':'Set comments start blank.'} Rest-time preferences are copied. The original workout will not be changed.</p><div class="field"><label for="fxCopyDate">New workout date</label><input id="fxCopyDate" class="fx-entry-field" type="date" value="${esc(validDate(defaultDate)?defaultDate:localISO(new Date()))}" required></div><p class="fx-copy-message">The copy will be saved as a <strong>planned</strong> workout, not a completed one. You can open and start it on that day.</p><div class="dialog-actions"><button class="button-secondary" data-action="close">Cancel</button><button class="button-primary" data-action="fxconfirmcopy" data-id="${esc(w.id)}">Copy workout</button></div>`);
   }
   function fxCopyToDate(id){const source=fitness.sessions.find(w=>w.id===id)||fitness.bank.find(w=>w.id===id);const date=document.getElementById('fxCopyDate')?.value;
     if(!source||!validDate(date)){showToast('Choose a valid date.');return}
@@ -2083,12 +2204,17 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
     saveFitness();closeModal();fxScreen='library';render();showToast('Exercise saved. Previous workouts keep their original names.');
   }
   function onFitnessAction(action,btn){
-    if(action==='fxnav'){fxScreen=btn.dataset.screen||'home';if(fxScreen!=='editor')fxEditingId=null;render();return}
+    if(action==='fxback'){fxBack();return}
+    if(action==='fxnav'){const target=btn.dataset.screen||'home';if(target==='home'){fxResetNavigation();render();window.scrollTo(0,0);}else fxNavigate(target);return}
     if(action==='fxstart'||action==='fxresume'){fxStart();return}
     if(action==='fxsavebank'){fxSaveToBank(btn.dataset.id);return}
+    if(action==='fxconfirmbank'){fxConfirmBank(btn.dataset.id);return}
+    if(action==='fxbankselectall'||action==='fxbankselectnone'){
+      document.querySelectorAll('#modalDialog [data-fx-bank-keep-comment]').forEach(input=>input.checked=action==='fxbankselectall');return;
+    }
     if(action==='fxbankuse'){fxBankUse(btn.dataset.id);return}
     if(action==='fxbankplan'){fxBankUse(btn.dataset.id,true);return}
-    if(action==='fxbankedit'){const bank=fitness.bank.find(w=>w.id===btn.dataset.id);if(!bank)return;fxEditingId=bank.id;fxScreen='editor';render();return}
+    if(action==='fxbankedit'){const bank=fitness.bank.find(w=>w.id===btn.dataset.id);if(!bank)return;fxNavigate('editor',{editId:bank.id});return}
     if(action==='fxbankdelete'){fxDeleteBank(btn.dataset.id);return}
     if(action==='fxpreviewpr'){fxPlaySound('record');return}
     if(action==='fxpreviewrest'){fxPlaySound('rest');return}
@@ -2119,7 +2245,7 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
     if(action==='fxclearfilter'){fxHistoryDate='';render();return}
     if(action==='fxcustom'){fitnessCustomModal(btn.dataset.id);return}
     if(action==='fxdeletecustom'){const id=btn.dataset.id,x=fitness.customExercises.find(x=>x.id===id);if(!x||!confirm(`Delete ${x.name} from the library? Workouts already logged with it will keep their original entries.`))return;fitness.customExercises=fitness.customExercises.filter(a=>a.id!==id);fitness.favoriteExercises=fitness.favoriteExercises.filter(a=>a!==id);saveFitness();render();showToast('Custom exercise deleted.');return}
-    if(action==='fxpick'){fxScreen='library';fxSearch='';fxMuscle='All';render();return}
+    if(action==='fxpick'){fxSearch='';fxMuscle='All';fxNavigate('library',{fromEditor:true});return}
     if(action==='fxaddexercise'){fxAddExercise(btn.dataset.id);return}
     if(action==='fxmove'){
       const kind=btn.dataset.kind,exId=btn.dataset.ex,srcId=kind==='exercise'?exId:btn.dataset.set;
@@ -2137,14 +2263,14 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
     if(action==='fxremoveexercise'){const w=editingWorkout();if(!w)return;const ex=w.exercises.find(x=>x.id===btn.dataset.id);if(!ex||!confirm(`Remove ${ex.name} from this workout?`))return;w.exercises=w.exercises.filter(x=>x.id!==ex.id);saveFitness();render();return}
     if(action==='fxcopy'){fxCopyModal(btn.dataset.id);return}
     if(action==='fxconfirmcopy'){fxCopyToDate(btn.dataset.id);return}
-    if(action==='fxstartplanned'){const w=fitness.sessions.find(x=>x.id===btn.dataset.id);if(!w||w.status!=='planned')return;const current=activeWorkout();if(current&&current.id!==w.id){showToast('Finish or delete the unfinished workout first, then start this plan.');return}w.status='draft';saveFitness();fxEditingId=w.id;fxScreen='editor';render();return}
+    if(action==='fxstartplanned'){const w=fitness.sessions.find(x=>x.id===btn.dataset.id);if(!w||w.status!=='planned')return;const current=activeWorkout();if(current&&current.id!==w.id){showToast('Finish or delete the unfinished workout first, then start this plan.');return}w.status='draft';saveFitness();fxNavigate('editor',{editId:w.id});return}
     if(action==='fxfinish'){const w=editingWorkout();if(!w)return;
       if(!w.exercises.some(ex=>ex.sets.some(s=>s.done))){showToast('Mark at least one set complete before finishing.');return}
       if(!confirm('Finish and save this workout? You can edit it later in History.'))return;
       w.status='complete';if(saveFitness())recordLoggingDay();fxEditingId=null;fxScreen='home';render();showToast('Workout saved to History.');return;
     }
     if(action==='fxsavedone'){fxScreen='history';fxEditingId=null;render();showToast('Workout changes saved.');return}
-    if(action==='fxedit'){const w=fitness.sessions.find(x=>x.id===btn.dataset.id);if(!w)return;fxEditingId=w.id;fxScreen='editor';render();return}
+    if(action==='fxedit'){const w=fitness.sessions.find(x=>x.id===btn.dataset.id);if(!w)return;fxNavigate('editor',{editId:w.id});return}
     if(action==='fxdelete'){const w=fitness.sessions.find(x=>x.id===btn.dataset.id);if(!w||!confirm(`${w.status==='draft'?'Discard unfinished workout':w.status==='planned'?'Delete planned workout':'Permanently delete workout'}: ${w.title}? This cannot be undone.`))return;fitness.sessions=fitness.sessions.filter(x=>x.id!==w.id);if(fxEditingId===w.id){fxEditingId=null;fxScreen='home';fxStopRest()}saveFitness();render();showToast(w.status==='draft'?'Unfinished workout discarded.':'Workout deleted.');return}
     if(action==='fxdetails'){const w=fitness.sessions.find(x=>x.id===btn.dataset.id);if(!w)return;openModal(`<div class="modal-header"><h3 id="modalTitle">Workout details</h3><button class="modal-close" data-action="close">×</button></div>${renderFxDetails(w)}<div class="dialog-actions"><button class="button-primary" data-action="close">Close</button></div>`);return}
   }
@@ -2302,17 +2428,17 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
       `<p class="insights-note">Window: ${esc(prettyDate(insightCutoff()))}–${esc(prettyDate(localISO(new Date())))}. Only saved records are analyzed. Blank actual results, unfinished workouts, and unlogged meals are excluded rather than interpreted as zero.</p>`+
       `${insightsFocus!=='nutrition'?`<section class="insights-section" id="insights-training"><div class="insights-section-head"><h2>${insightIcon('training')}Training insights</h2><span class="fx-pill">Completed workouts</span></div>${insightsFitness()}</section>`:''}`+
       `${insightsFocus!=='training'?`<section class="insights-section" id="insights-nutrition"><div class="insights-section-head"><h2>${insightIcon('nutrition')}Nutrition insights</h2><span class="fx-pill">Optional food log</span></div>${insightsNutrition()}</section>`:''}`+
-      `<div class="insights-footer"><strong>How it works:</strong> Tallysprig V8.3.5 uses explicit comparisons and category summaries, not machine-learning predictions or generative AI. Results change as you edit your journal. Personal records, meal details, and the optional health profile stay in your browser; this Insights feature does not transmit them anywhere. Food database estimates and user-entered workouts can be inaccurate. Results are descriptive, not dietary prescriptions or instructions to increase training. Follow applicable medical or dietary guidance. <a href="./medical.html" target="_blank" rel="noopener noreferrer">Read safety information ↗</a></div>`;
+      `<div class="insights-footer"><strong>How it works:</strong> Tallysprig V8.3.9 uses explicit comparisons and category summaries, not machine-learning predictions or generative AI. Results change as you edit your journal. Personal records, meal details, and the optional health profile stay in your browser; this Insights feature does not transmit them anywhere. Food database estimates and user-entered workouts can be inaccurate. Results are descriptive, not dietary prescriptions or instructions to increase training. Follow applicable medical or dietary guidance. <a href="./medical.html" target="_blank" rel="noopener noreferrer">Read safety information ↗</a></div>`;
   }
 
   function renderAbout(){
     let date=null;try{date=localStorage.getItem(LAST_BACKUP_KEY)||null}catch(_){}
     const backupText=date&&!isNaN(Date.parse(date))?new Date(date).toLocaleDateString():'No full backup recorded on this device';
-    return heading('Settings & your data.','Tallysprig V8.3.5 · Choose how your journal looks, manage backups, and review your documents.')+
+    return heading('Settings & your data.','Tallysprig V8.3.9 · Choose how your journal looks, manage backups, and review your documents.')+
     `<section class="data-panel ts-mode-panel" aria-label="App display mode"><h2>Display mode</h2><p>Choose your preferred interface. This setting affects presentation only; your journal and workouts stay the same.</p>
       <div class="ts-mode-grid" role="group" aria-label="Display mode">
         ${[['default','✦','Default','Bright dashboard, vibrant cards and playful effects. Recommended.'],['classic','▦','Classic','The original full-detail interface, without added motion.'],['simple','▤','Simple','Larger targets and tap-to-expand sections, especially in Fitness.']].map(([id,icon,name,desc])=>`<button type="button" class="ts-mode-choice ${prefs.uiMode===id?'selected':''}" data-action="setuimode" data-mode="${id}" aria-pressed="${prefs.uiMode===id}"><span class="ts-mode-icon" aria-hidden="true">${icon}</span><span><strong>${name}</strong><small>${desc}</small></span><span class="ts-mode-check" aria-hidden="true">${prefs.uiMode===id?'✓':''}</span></button>`).join('')}
-      </div><p class="data-detail">Default Mode is selected on new installations. Users of previous Simple Mode remain in Simple after updating. <strong>Current build: V8.3.5</strong></p>
+      </div><p class="data-detail">Default Mode is selected on new installations. Users of previous Simple Mode remain in Simple after updating. <strong>Current build: V8.3.9</strong></p>
       ${prefs.uiMode==='default'?`<div class="ts-demo-bar"><div><strong>See the effects in action</strong><span>Preview the button, pop-up, and expandable-panel animations.</span></div><button class="button-primary" type="button" data-action="previewdefault">Try Default effects ↗</button></div>`:''}</section>`+
     `<section class="data-panel" aria-label="Appearance settings"><h2>Appearance</h2><p>These settings apply on this device and do not change your food entries.</p>
     <div class="preference-row"><div><div class="preference-name">Today macro pie chart</div><div class="preference-description">Switch between the doughnut chart and four summary cards on Today. Currently controls ${prefs.healthMode?'Health Mode':'standard tracking'}; the other mode remembers its own display choice.</div></div><button type="button" class="pref-switch" role="switch" aria-checked="${isHealthChart()}" aria-label="Show macro pie chart on Today" data-action="togglemacro"><span class="pref-switch-knob" aria-hidden="true"></span></button></div>
@@ -2422,8 +2548,8 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
       }
     }
   }
-  function render(){if(fxDrag)fxDragClear();document.getElementById('main-content').innerHTML=view==='today'?renderToday():view==='history'?renderHistory():view==='about'?renderAbout():view==='fitness'?renderFitness():view==='insights'?renderInsights():renderFoods();document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')});enhanceSimpleUI();renderQuick()}
-  function openModal(content){document.getElementById('modalDialog').innerHTML=content;document.getElementById('modalBackdrop').classList.add('show');document.body.style.overflow='hidden';setTimeout(()=>document.querySelector('#modalDialog input,#modalDialog select,#modalDialog button')?.focus(),20)}
+  function render(){if(fxDrag)fxDragClear();document.getElementById('main-content').innerHTML=(view==='fitness'&&fxScreen!=='home'?'':viewBackBar())+(view==='today'?renderToday():view==='history'?renderHistory():view==='about'?renderAbout():view==='fitness'?renderFitness():view==='insights'?renderInsights():renderFoods());document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')});enhanceSimpleUI();renderQuick();centerButtonArrows(document)}
+  function openModal(content){document.getElementById('modalDialog').innerHTML=content;centerButtonArrows(document.getElementById('modalDialog'));document.getElementById('modalBackdrop').classList.add('show');document.body.style.overflow='hidden';setTimeout(()=>document.querySelector('#modalDialog input,#modalDialog select,#modalDialog button')?.focus(),20)}
   function closeModal(){barcodeRequestSeq++;stopScanner().catch(()=>{});document.getElementById('modalBackdrop').classList.remove('show');document.body.style.overflow='';chosenFood=null;editingEntryId=null;editingCustomId=null;pendingRemovalId=null;activeProduct=null}
   function referenceModal(){
     openModal(`<div class="modal-header"><h3 id="modalTitle">Daily energy reference</h3><button class="modal-close" data-action="close" aria-label="Close">×</button></div><p class="helper" style="font-size:12px;margin:0 0 18px">Keep an optional reference number alongside your food log. It won’t restrict logging, show calories remaining, or change any meals. This setting appears on every date.</p><form id="referenceForm"><div class="field"><label for="referenceAmount">Daily reference (kcal)</label><input id="referenceAmount" type="number" inputmode="numeric" min="1" max="20000" step="1" placeholder="Enter an optional number" value="${store.energyReference??''}" required></div><div class="dialog-actions">${store.energyReference!==null?'<button type="button" class="button-secondary" data-action="clearreference">Clear</button>':''}<button type="button" class="button-secondary" data-action="close">Cancel</button><button type="submit" class="button-primary">Save reference</button></div></form>`);
@@ -2464,7 +2590,7 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
     if(qty!==Number(e.qty)){Object.assign(e,values);e.basis=basis}
     e.qty=qty;e.meal=meal;save();closeModal();render();showToast('Food entry updated.')}
 
-  function confirmAdd(){const qty=Number(document.getElementById('quantity').value);if(!Number.isFinite(qty)||qty<=0||qty>100){showToast('Enter a serving amount between 0.1 and 100.');return}const f=chosenFood;if(!f)return;const meal=document.getElementById('mealSelect').value;store.entries.push({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),foodId:f.id,name:f.name,serving:f.serving,emoji:f.emoji,qty,meal,date:selectedDate,basis:{cal:f.cal,p:f.p,c:f.c,f:f.f},cal:dec(f.cal*qty),p:dec(f.p*qty),c:dec(f.c*qty),f:dec(f.f*qty)});if(save())recordLoggingDay();closeModal();view='today';render();showToast(`${f.name} added to ${meal.toLowerCase()}.`)}
+  function confirmAdd(){const qty=Number(document.getElementById('quantity').value);if(!Number.isFinite(qty)||qty<=0||qty>100){showToast('Enter a serving amount between 0.1 and 100.');return}const f=chosenFood;if(!f)return;const meal=document.getElementById('mealSelect').value;store.entries.push({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),foodId:f.id,name:f.name,serving:f.serving,emoji:f.emoji,qty,meal,date:selectedDate,basis:{cal:f.cal,p:f.p,c:f.c,f:f.f},cal:dec(f.cal*qty),p:dec(f.p*qty),c:dec(f.c*qty),f:dec(f.f*qty)});if(save())recordLoggingDay();closeModal();view='today';viewReturnStack.length=0;render();showToast(`${f.name} added to ${meal.toLowerCase()}.`)}
   function customModal(id=null){const food=id?store.customFoods.find(f=>f.id===id):null;
     if(id&&!food)return;editingCustomId=food?.id||null;
     openModal(`<div class="modal-header"><h3 id="modalTitle">${food?'Edit custom food':'Create a food'}</h3><button class="modal-close" data-action="close" aria-label="Close">×</button></div><p class="helper" style="margin:0 0 19px">Enter nutrition information for one serving, using a product label when available.</p>${food?'<p class="modal-info">Changes update this food for future logging. Foods already logged keep their original nutrition values.</p>':''}<form id="customForm"><div class="field"><label for="customName">Food name</label><input id="customName" maxlength="65" required placeholder="e.g. Homemade rice bowl" value="${food?esc(food.name):''}"></div><div class="field"><label for="customServing">Serving size</label><input id="customServing" maxlength="55" required placeholder="e.g. 1 bowl (250 g)" value="${food?esc(food.serving):''}"></div><div class="field-row"><div class="field"><label for="customCal">Calories (kcal)</label><input id="customCal" type="number" required step="any" min="0" max="20000" placeholder="0" value="${food?esc(food.cal):''}"></div><div class="field"><label for="customProtein">Protein (g)</label><input id="customProtein" type="number" step="any" min="0" max="2000" placeholder="0" value="${food?esc(food.p):'0'}" required></div><div class="field"><label for="customCarbs">Carbs (g)</label><input id="customCarbs" type="number" step="any" min="0" max="2000" value="${food?esc(food.c):'0'}" required></div><div class="field"><label for="customFat">Fat (g)</label><input id="customFat" type="number" step="any" min="0" max="2000" value="${food?esc(food.f):'0'}" required></div></div><button class="button-primary" type="submit" style="width:100%">${food?'Save changes →':'Save to food library →'}</button></form>`)}
@@ -2742,7 +2868,7 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
     store.entries.push({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),foodId,
       name,serving,emoji:'🛒',qty:quantity,meal,date:selectedDate,
       basis:{cal,p,c,f},cal:dec(cal*quantity),p:dec(p*quantity),c:dec(c*quantity),f:dec(f*quantity)});
-    if(save())recordLoggingDay();closeModal();view='today';render();showToast('Packaged food added to '+meal.toLowerCase()+'.');
+    if(save())recordLoggingDay();closeModal();view='today';viewReturnStack.length=0;render();showToast('Packaged food added to '+meal.toLowerCase()+'.');
   }
 
   // V8.3.5: Portable JSON backups contain ALL user-facing saved data, unlike meal-only CSV.
@@ -2776,7 +2902,7 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
   function exportFullBackup(){
     try{
       const data=currentBackupData();
-      const payload={app:'Tallysprig',format:'tallysprig-backup',formatVersion:2,appVersion:'V8.3.5',exportedAt:new Date().toISOString(),data};
+      const payload={app:'Tallysprig',format:'tallysprig-backup',formatVersion:2,appVersion:'V8.3.9',exportedAt:new Date().toISOString(),data};
       verifyBackup(payload); // Never label a damaged or partial file as a full backup.
       const content=JSON.stringify(payload,null,2);
       if(content.length>10000000)throw Error('Full backup exceeds the 10 MB import limit. Nothing was downloaded.');
@@ -2948,22 +3074,23 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
     }catch(err){showToast(err?.message||'CSV could not be imported.');}
   }
   function onClick(e){if(!consentOk)return;const btn=e.target.closest('button[data-action],button[data-view],button[data-category]');if(!btn)return;
-    if(btn.dataset.view){view=btn.dataset.view;if(view==='fitness')fxScreen='home';render();window.scrollTo({top:0,behavior:'smooth'});return}
+    if(btn.dataset.view){navigateView(btn.dataset.view);if(view==='fitness')fxResetNavigation();render();window.scrollTo({top:0,behavior:'smooth'});return}
     if(btn.dataset.category){category=btn.dataset.category;render();return}
     const action=btn.dataset.action;
+    if(action==='viewback'){goBackView();return}
     if(action==='insightswindow'){const days=Number(btn.dataset.days);if([7,28,90].includes(days)){insightsWindow=days;render()}return}
     if(action==='insightsfocus'){if(['both','training','nutrition'].includes(btn.dataset.focus)){insightsFocus=btn.dataset.focus;render()}return}
     if(action.startsWith('fx')){onFitnessAction(action,btn);return}
     if(action==='prevdate'||action==='nextdate'){selectedDate=addDays(selectedDate,action==='prevdate'?-1:1);render()}
-    else if(action==='goday'){selectedDate=btn.dataset.date;view='today';render();window.scrollTo(0,0)}
-    else if(action==='add'){chosenMeal=btn.dataset.meal||'Breakfast';view='foods';category='All';libQuery='';render();showToast('Choose a food to add.');window.scrollTo(0,0)}
+    else if(action==='goday'){selectedDate=btn.dataset.date;navigateView('today');render();window.scrollTo(0,0)}
+    else if(action==='add'){chosenMeal=btn.dataset.meal||'Breakfast';navigateView('foods');category='All';libQuery='';render();showToast('Choose a food to add.');window.scrollTo(0,0)}
     else if(action==='scan'){stopScanner().catch(()=>{});scanModal()}
     else if(action==='startcamera'){startScanner()}
     else if(action==='stopcamera'){stopScanner().catch(()=>{});scanNote('Camera stopped. Enter a barcode or scan a photo.')}
     else if(action==='pickbarcodeimage'){document.getElementById('barcodeImageFile')?.click()}
     else if(action==='choose'){chooseFood(btn.dataset.id)}
     else if(action==='editentry'){editEntryModal(btn.dataset.id)}
-    else if(action==='gotoactivity'){view='fitness';fxScreen='home';simpleOpen.add('fitness-overview-1');render();window.scrollTo({top:0,behavior:'smooth'})}
+    else if(action==='gotoactivity'){navigateView('fitness');fxResetNavigation();simpleOpen.add('fitness-overview-1');render();window.scrollTo({top:0,behavior:'smooth'})}
     else if(action==='toggleactivityenergy'){savePrefs({...prefs,showActivityEnergy:!prefs.showActivityEnergy},'Today activity summary '+(prefs.showActivityEnergy?'hidden.':'shown.'))}
     else if(action==='previewdefault'){showDefaultEffectsPreview()}
     else if(action==='previewburst'){const stage=document.getElementById('tsDemoStage');if(stage){stage.classList.remove('burst');void stage.offsetWidth;stage.classList.add('burst');setTimeout(()=>stage.classList.remove('burst'),740)}}
@@ -2977,7 +3104,7 @@ html[data-theme="dark"].default-mode .activity-energy-summary{color:#214b3b}
     }
     else if(action==='togglehealth'){savePrefs({...prefs,healthMode:!prefs.healthMode},'Health Mode '+(prefs.healthMode?'disabled.':'enabled.'))}
     else if(action==='togglehealthmacro'){savePrefs({...prefs,healthMacroChart:!prefs.healthMacroChart},'Health Mode chart '+(prefs.healthMacroChart?'disabled.':'enabled.'))}
-    else if(action==='gotohealth'){simpleOpen.add('settings-health');view='about';render();document.getElementById('health-mode-panel')?.scrollIntoView({behavior:'smooth',block:'start'});}
+    else if(action==='gotohealth'){simpleOpen.add('settings-health');navigateView('about');render();document.getElementById('health-mode-panel')?.scrollIntoView({behavior:'smooth',block:'start'});}
     else if(action==='clearhealth'){clearHealth();}
     else if(action==='useadultmacros'){useAdultMacroSuggestion();}
     else if(action==='themelight'||action==='themedark'){savePrefs({...prefs,theme:action==='themedark'?'dark':'light'},'Appearance updated.')}
