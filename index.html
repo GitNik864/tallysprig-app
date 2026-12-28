@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#173e38">
   <meta name="description" content="A private food and fitness journal with offline workout and nutrition insights.">
-  <title>Tallysprig V8.3.9 — Food, Fitness & Insights</title>
+  <title>Tallysprig V9.0 — Food, Fitness & Insights</title>
   <script>
     try { if (JSON.parse(localStorage.getItem('tallysprig_preferences_v5')||'{}').theme==='dark') document.documentElement.dataset.theme='dark'; } catch (_) {}
   </script>
@@ -1106,6 +1106,45 @@ html.default-mode .modal .fx-bank-comment-item{background:var(--paper);border-co
 html[data-theme="dark"].default-mode #modalDialog .fx-help{color:#c3dbd0!important}
 html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!important}
 @media(max-width:480px){.fx-bank-comment-list{max-height:36vh}.fx-bank-comment-item{padding:13px 10px}.fx-bank-comment-item input{width:24px;height:24px;min-width:24px}}
+
+/* V9 Health Improvement: separate opt-in, accessible and readable in every display mode. */
+.wellness-tabbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.wellness-tabbar button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:100px;padding:12px 16px;font-weight:800;cursor:pointer;min-height:44px}
+.wellness-tabbar button.on{background:#cff8e3;color:#164436;border-color:#66c39d}
+.wellness-hero{background:linear-gradient(125deg,#d9fce2,#d8f4ff 48%,#eee4ff);color:#153f33;border-radius:24px;padding:clamp(20px,4vw,34px);margin-bottom:20px;border:1px solid rgba(26,76,57,.14)}
+.wellness-hero h2{font-size:clamp(24px,4vw,38px);letter-spacing:-.035em;margin:12px 0 10px;color:#153f33}
+.wellness-hero p{color:#31564a;line-height:1.6}
+.wellness-kicker{font-size:11px;letter-spacing:.14em;font-weight:900;color:#206b56}
+.wellness-goal-pills,.wellness-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.wellness-goal-pills span{background:#fff;border:1px solid #c2e8d4;color:#2b5744;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:800}
+.wellness-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.wellness-card{min-width:0;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,24px);box-shadow:0 8px 24px rgba(15,51,39,.05)}
+.wellness-card p{line-height:1.6;font-size:13px}
+.wellness-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:900;margin-bottom:13px}
+.wellness-large{font-size:clamp(28px,5vw,44px);font-weight:950;letter-spacing:-.04em}
+.wellness-fine,.wellness-small{font-size:12px!important;color:var(--muted);line-height:1.6}
+.wellness-fluid{grid-row:span 2}.wellness-reference{display:grid;gap:7px;margin-top:18px;background:rgba(93,195,148,.11);border:1px solid var(--line);border-radius:14px;padding:14px}
+.wellness-reference small{font-size:11px;line-height:1.6}
+.wellness-dayrow{display:flex;align-items:center;gap:12px;margin:12px 0}.wellness-dayrow strong{flex:1;text-align:center;font-size:13px}.wellness-dayrow button{min-width:46px}
+.wellness-drink-form{display:grid;grid-template-columns:minmax(80px,1fr) minmax(100px,1.2fr);gap:10px;align-items:end}
+.wellness-drink-form .field{margin:0}.wellness-drink-form button{grid-column:1/-1}
+.wellness-drink-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}
+.wellness-statpair{display:flex;gap:12px;margin:16px 0}.wellness-statpair>div{flex:1;background:rgba(99,190,148,.12);border-radius:14px;padding:14px}.wellness-statpair strong{display:block;font-size:28px}.wellness-statpair small{font-size:11px}
+.wellness-sources{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}.wellness-sources p{font-size:13px;line-height:1.7}
+.wellness-sources a{color:#2f9671;text-decoration:underline}
+.wellness-profile-form .field{margin:10px 0}.wellness-profile-form .field-row{gap:10px}
+.wellness-goal-picker,.wellness-adult-fields{border:1px solid var(--line);border-radius:14px;padding:15px;margin:14px 0}
+.wellness-goal-picker legend,.wellness-adult-fields legend{font-weight:850;padding:0 6px}
+.wellness-goal-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wellness-goal-picker legend{grid-column:1/-1}
+.wellness-goal-picker label{display:flex;align-items:center;gap:9px;font-size:13px;padding:6px;border-radius:8px}
+.wellness-goal-picker input,.wellness-confirm input{accent-color:#2e9d71;width:18px;height:18px;flex-shrink:0}
+.wellness-adult-fields[hidden]{display:none!important}.wellness-agreement{max-height:48vh;overflow-y:auto}.wellness-agreement h4{margin:12px 0 4px}.wellness-agreement p{font-size:13px;line-height:1.65}
+.wellness-confirm{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;font-size:13px;line-height:1.5}
+html[data-theme="dark"] .wellness-hero p,html[data-theme="dark"] .wellness-hero h2{color:#153f33}
+html[data-theme="dark"] .wellness-goal-pills span{color:#234d3b}
+.wellness-hero .wellness-small{color:#31564a}
+@media(max-width:720px){.wellness-grid{grid-template-columns:1fr}.wellness-fluid{grid-row:auto}.wellness-goal-picker{grid-template-columns:1fr}.wellness-goal-picker legend{grid-column:auto}.wellness-card{padding:18px}.wellness-tabbar button{flex:1}}
+
 </style>
 </head>
 <body>
@@ -1114,8 +1153,8 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
     <div class="consent-logo"><img class="ts-consent-image" src="./icons/icon-v812-192.png" alt="" aria-hidden="true"><div>tallysprig<span style="color:#7ebc94">.</span><div style="font-size:11px;color:#779482;font-weight:600;letter-spacing:0">Every meal in view. Every day in focus.</div></div></div>
     <h1 class="consent-title" id="consentTitle">Before you begin</h1>
     <p class="consent-desc">Review both documents and make your own choice. Tallysprig cannot be used until you separately agree to the Privacy Policy and Medical Disclaimer.</p>
-    <div class="agreement-box"><h2>♧ Privacy Policy</h2><p>Learn what Tallysprig saves on this device and what information may be sent to the services used for product lookup and hosting.</p><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Read the complete Privacy Policy ↗</a><label><input id="agreePrivacy" type="checkbox"> <span>I have read and agree to the Privacy Policy (version 2.0).</span></label></div>
-    <div class="agreement-box"><h2>♡ Medical Disclaimer</h2><p>Tallysprig is a food journal, not a medical professional. Food information and energy values are estimates.</p><a href="./medical.html" target="_blank" rel="noopener noreferrer">Read the complete Medical Disclaimer ↗</a><label><input id="agreeMedical" type="checkbox"> <span>I have read and agree to the Medical Disclaimer (version 1.4).</span></label></div>
+    <div class="agreement-box"><h2>♧ Privacy Policy</h2><p>Learn what Tallysprig saves on this device and what information may be sent to the services used for product lookup and hosting.</p><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Read the complete Privacy Policy ↗</a><label><input id="agreePrivacy" type="checkbox"> <span>I have read and agree to the Privacy Policy (version 2.1).</span></label></div>
+    <div class="agreement-box"><h2>♡ Medical Disclaimer</h2><p>Tallysprig is a food journal, not a medical professional. Food information and energy values are estimates.</p><a href="./medical.html" target="_blank" rel="noopener noreferrer">Read the complete Medical Disclaimer ↗</a><label><input id="agreeMedical" type="checkbox"> <span>I have read and agree to the Medical Disclaimer (version 1.5).</span></label></div>
     <button id="agreeContinue" class="button-primary" type="button" disabled>Agree &amp; Continue →</button>
     <div id="consentError" class="consent-error" role="alert" aria-live="polite"></div>
     <p class="data-detail">If you do not agree, you can close this page. No existing food entries will be deleted.</p>
@@ -1132,7 +1171,7 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
       <button class="side-link" data-view="insights"><span class="nav-icon">✦</span> Insights</button>
       <button class="side-link" data-view="about"><span class="nav-icon">⚙</span> Settings &amp; data</button>
     </nav></div>
-    <div class="sidebar-bottom"><span class="side-tag">Tallysprig V8.3.9 · Private by design</span><div>Your journal and V8 insights stay on this device. No account required.</div></div>
+    <div class="sidebar-bottom"><span class="side-tag">Tallysprig V9.0 · Private by design</span><div>Your journal and insights stay on this device. No account required.</div></div>
   </aside>
   <main id="main-content" aria-live="polite"></main>
   <aside class="right-panel" aria-label="Quick food search">
@@ -1172,6 +1211,8 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
   const PREF_KEY='tallysprig_preferences_v5';
   const HEALTH_KEY='tallysprig_health_v6';
   const FITNESS_KEY='tallysprig_fitness_v7';
+  const WELLNESS_KEY='tallysprig_health_improvement_v9';
+  const WELLNESS_AGREEMENT_VERSION='1.0';
   const DEFAULT_PREFS={macroChart:false,healthMacroChart:true,healthMode:false,theme:'light',simpleMode:false,uiMode:'default',streakCount:0,streakLastLogDate:'',streakLastCelebrated:'',showActivityEnergy:false};
   function normalizePrefs(obj){
     const requested=['default','classic','simple'].includes(obj?.uiMode)?obj.uiMode:(obj?.simpleMode===true?'simple':'default');
@@ -1202,7 +1243,7 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
     catch(_) {showToast('Could not save preferences. Check browser storage.')}
   }
   applyTheme();
-  const PRIVACY_VERSION='2.0', MEDICAL_VERSION='1.4';
+  const PRIVACY_VERSION='2.1', MEDICAL_VERSION='1.5';
   let consentOk=false;
   function acceptedDocuments(){
     try { const c=JSON.parse(localStorage.getItem(CONSENT_KEY)||'null');return !!(c && c.privacyVersion===PRIVACY_VERSION && c.medicalVersion===MEDICAL_VERSION && typeof c.acceptedAt==='string'); }
@@ -1262,6 +1303,64 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
     saveHealth({...health,goals:{p:suggestion.p,c:suggestion.c,f:suggestion.f}},'Example macro references saved.');
   }
   function isHealthChart(){return prefs.healthMode?prefs.healthMacroChart:prefs.macroChart}
+
+  // V9 Health Improvement is a separate, opt-in local journal. No existing Health Mode values are modified.
+  const EMPTY_WELLNESS={enabled:false,agreementVersion:'',acceptedAt:'',profile:{age:null,activity:'moderate',gender:'prefer-not',goals:['overall'],strengthLevel:'unspecified',cardioLevel:'unspecified',climate:'typical',sleepHours:null,units:'ml',unitSystem:'metric',heightCm:null,weightKg:null,physiology:'unspecified'},drinks:[]};
+  const WELLNESS_GOALS={overall:'Everyday well-being',strength:'Feel stronger',endurance:'Build stamina',mobility:'Mobility & flexibility',recovery:'Recovery & rest',energy:'Everyday energy',sleep:'Sleep habits',consistency:'Consistent movement'};
+  function normalizeWellness(raw){
+    const d=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
+    const x=d.profile&&typeof d.profile==='object'&&!Array.isArray(d.profile)?d.profile:{};
+    const goals=Array.isArray(x.goals)?[...new Set(x.goals.filter(g=>Object.hasOwn(WELLNESS_GOALS,g)))].slice(0,8):[];
+    const drinks=(Array.isArray(d.drinks)?d.drinks:[]).filter(e=>e&&typeof e.id==='string'&&e.id.length<=90&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&Number.isInteger(e.ml)&&e.ml>=1&&e.ml<=2000&&typeof e.note==='string'&&e.note.length<=80).slice(0,5000);
+    return {enabled:d.enabled===true&&d.agreementVersion===WELLNESS_AGREEMENT_VERSION,agreementVersion:typeof d.agreementVersion==='string'?d.agreementVersion:'',acceptedAt:typeof d.acceptedAt==='string'?d.acceptedAt:'',profile:{
+      age:Number.isInteger(x.age)&&x.age>=13&&x.age<=120?x.age:null,
+      activity:['sedentary','light','moderate','active','very-active'].includes(x.activity)?x.activity:'moderate',
+      gender:['prefer-not','woman','man','nonbinary','another'].includes(x.gender)?x.gender:'prefer-not',
+      goals:goals.length?goals:['overall'],
+      strengthLevel:['unspecified','starting','building','experienced'].includes(x.strengthLevel)?x.strengthLevel:'unspecified',
+      cardioLevel:['unspecified','starting','building','comfortable'].includes(x.cardioLevel)?x.cardioLevel:'unspecified',
+      climate:['typical','hot','variable'].includes(x.climate)?x.climate:'typical',
+      sleepHours:typeof x.sleepHours==='number'&&Number.isFinite(x.sleepHours)&&x.sleepHours>=0&&x.sleepHours<=14?x.sleepHours:null,
+      units:x.units==='oz'?'oz':'ml',
+      unitSystem:x.unitSystem==='us'?'us':'metric',
+      heightCm:typeof x.heightCm==='number'&&Number.isFinite(x.heightCm)&&x.heightCm>=60&&x.heightCm<=260?x.heightCm:null,
+      weightKg:typeof x.weightKg==='number'&&Number.isFinite(x.weightKg)&&x.weightKg>=10&&x.weightKg<=500?x.weightKg:null,
+      physiology:['male','female','unspecified'].includes(x.physiology)?x.physiology:'unspecified'
+    },drinks};
+  }
+  function verifyWellness(raw){
+    if(!raw||typeof raw!=='object'||Array.isArray(raw)||typeof raw.enabled!=='boolean'||typeof raw.agreementVersion!=='string'||raw.agreementVersion.length>20||typeof raw.acceptedAt!=='string'||raw.acceptedAt.length>64||!raw.profile||typeof raw.profile!=='object'||Array.isArray(raw.profile)||!Array.isArray(raw.drinks)||raw.drinks.length>5000)throw Error('Invalid Health Improvement backup section.');
+    const p=raw.profile;const validNullable=(n,min,max)=>n===null||(typeof n==='number'&&Number.isFinite(n)&&n>=min&&n<=max);
+    if(!validNullable(p.age,13,120)||(p.age!==null&&!Number.isInteger(p.age))||!['sedentary','light','moderate','active','very-active'].includes(p.activity)||!['prefer-not','woman','man','nonbinary','another'].includes(p.gender)||!Array.isArray(p.goals)||p.goals.length>8||p.goals.some(g=>!Object.hasOwn(WELLNESS_GOALS,g))||(p.strengthLevel!==undefined&&!['unspecified','starting','building','experienced'].includes(p.strengthLevel))||(p.cardioLevel!==undefined&&!['unspecified','starting','building','comfortable'].includes(p.cardioLevel))||!['typical','hot','variable'].includes(p.climate)||!validNullable(p.sleepHours,0,14)||!['ml','oz'].includes(p.units)||(p.unitSystem!==undefined&&!['metric','us'].includes(p.unitSystem))||!validNullable(p.heightCm,60,260)||!validNullable(p.weightKg,10,500)||!['male','female','unspecified'].includes(p.physiology))throw Error('Invalid Health Improvement profile in backup.');
+    if(raw.enabled&&(raw.agreementVersion!==WELLNESS_AGREEMENT_VERSION||p.age===null))throw Error('Invalid Health Improvement consent or age in backup.');
+    const ids=new Set();for(const e of raw.drinks){if(!e||typeof e!=='object'||typeof e.id!=='string'||!e.id||e.id.length>90||ids.has(e.id)||!validDate(e.date)||!Number.isInteger(e.ml)||e.ml<1||e.ml>2000||typeof e.note!=='string'||e.note.length>80)throw Error('Invalid drink entry in Health Improvement backup.');ids.add(e.id)}
+    return raw;
+  }
+  let wellness;try{wellness=normalizeWellness(JSON.parse(localStorage.getItem(WELLNESS_KEY)||'null'))}catch(_){wellness=normalizeWellness(null)}
+  let wellnessDraft=null, wellnessScreen='trends',wellnessDate=null;
+  function saveWellness(next,message){try{const normalized=normalizeWellness(next);verifyWellness(normalized);localStorage.setItem(WELLNESS_KEY,JSON.stringify(normalized));wellness=normalized;render();if(message)showToast(message);return true}catch(_){showToast('Could not save Health Improvement data. Check browser storage.');return false}}
+  function wellnessEnergyEstimate(){
+    const p=wellness.profile;
+    if(!wellness.enabled||p.age===null||p.age<18||p.heightCm===null||p.weightKg===null||p.physiology==='unspecified')return null;
+    const basal=10*p.weightKg+6.25*p.heightCm-5*p.age+(p.physiology==='male'?5:-161);
+    const factors={sedentary:1.2,light:1.375,moderate:1.55,active:1.725,'very-active':1.9};
+    const midpoint=basal*factors[p.activity];
+    if(!Number.isFinite(midpoint)||midpoint<=0)return null;
+    return {low:Math.round(midpoint*.9/50)*50,high:Math.round(midpoint*1.1/50)*50};
+  }
+  function wellnessFluidContext(age){
+    // National Academies' observed average drinking-fluid references, excluding water from foods.
+    // These are population context (not individual requirements or hydration status).
+    if(age===13)return 'About 1.6–1.8 L/day of beverages for ages 9–13';
+    if(age<=18)return 'About 1.8–2.6 L/day of beverages for ages 14–18';
+    return 'About 2.2–3.0 L/day of beverages for adults';
+  }
+  function wellnessSleepContext(age){return age<18?'8–10 hours per night (ages 13–17)':'7+ hours per night (adults 18–60)'}
+  function wellnessActivityContext(age){return age<18?'Around 60 minutes of enjoyable moderate-to-vigorous activity daily; include varied strength and bone-building movement.':'At least 150 minutes of moderate aerobic activity per week plus strength activities on 2 days. Start gradually.'}
+  function wellnessMlFormat(ml){return wellness.profile.units==='oz'?(ml/29.5735295625).toFixed(1)+' fl oz':Math.round(ml).toLocaleString()+' mL'}
+  function wellnessToday(){return wellnessDate||localISO(new Date())}
+  function wellnessThisWeek(){const now=localISO(new Date()),start=addDays(now,-6);return fitness.sessions.filter(w=>w.status==='complete'&&w.date>=start&&w.date<=now)}
+  function wellnessSnapshot(){const sessions=wellnessThisWeek();let cardioMinutes=0;for(const w of sessions)for(const ex of w.exercises||[])if(isCardio(ex))for(const set of ex.sets||[])if(set.done&&typeof set.actualMinutes==='number')cardioMinutes+=set.actualMinutes;return {sessions:sessions.length,cardioMinutes:Math.round(cardioMinutes)}}
 
   const OFF_CACHE_KEY='tallysprig_off_products_v3';
   // The API permits 15 read-product requests per minute per public IP.
@@ -2419,26 +2518,125 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
       'Record completeness, category accuracy, and individual medical requirements are unknown'));
     return counts+`<div class="insights-cards">${cards.join('')}</div>`;
   }
+  function wellnessModeNav(){return `<div class="wellness-tabbar" role="group" aria-label="Insights and Health Improvement"><button type="button" class="${wellnessScreen==='trends'?'on':''}" aria-pressed="${wellnessScreen==='trends'}" data-action="wellnesstab" data-target="trends">✦ Journal insights</button><button type="button" class="${wellnessScreen==='wellness'?'on':''}" aria-pressed="${wellnessScreen==='wellness'}" data-action="wellnesstab" data-target="wellness">♡ Health Improvement ${wellness.enabled?'':'· optional'}</button></div>`}
+  function renderWellness(){
+    if(!wellness.enabled)return heading('Health Improvement.','Optional guidance for movement, recovery, and hydration.')+wellnessModeNav()+`<section class="wellness-hero"><span class="wellness-kicker">♡ OPTIONAL · PRIVATE ON THIS DEVICE</span><h2>Build healthy habits, your way.</h2><p>Choose your priorities, explore age-appropriate references, and keep a simple hydration journal. No body score, calorie limit, or required streak.</p><button class="button-primary" data-action="wellnessstart">Set up Health Improvement →</button><p class="wellness-small">Requires a separate acknowledgement. Existing workouts, food logs, and Health Mode settings remain unchanged.</p></section>`;
+    const p=wellness.profile, day=wellnessToday(),drinks=wellness.drinks.filter(x=>x.date===day),total=drinks.reduce((n,x)=>n+x.ml,0),snapshot=wellnessSnapshot(),adult=wellnessEnergyEstimate();
+    return heading('Health Improvement.','A personal habit dashboard, not a health diagnosis.')+wellnessModeNav()+
+    `<section class="wellness-hero"><div class="wellness-kicker">♡ YOUR WELLNESS SPACE · AGES 13+</div><h2>Small steps are enough.</h2><p>Explore everyday well-being, movement, and rest. Your goals are flexible, not a score or a competition.</p><div class="wellness-goal-pills">${p.goals.map(g=>`<span>${esc(WELLNESS_GOALS[g])}</span>`).join('')}</div><div class="wellness-actions"><button type="button" data-action="wellnessstart" class="button-secondary">Edit your profile</button><button type="button" data-action="wellnessdisable" class="button-secondary">Turn off mode</button></div></section>`+
+    `<div class="wellness-grid"><section class="wellness-card wellness-fluid"><div class="wellness-card-top"><span>💧 Hydration journal</span><span class="wellness-fine">Estimated beverages only</span></div><div class="wellness-large">${wellnessMlFormat(total)}</div><p>Drinks you've recorded for ${esc(prettyDate(day))}. This cannot determine whether you're hydrated.</p><div class="wellness-dayrow"><button type="button" class="button-secondary" data-action="wellnessday" data-dir="-1" aria-label="Previous hydration date">←</button><strong>${esc(prettyDate(day))}</strong><button type="button" class="button-secondary" data-action="wellnessday" data-dir="1" aria-label="Next hydration date">→</button></div><form id="wellnessDrinkForm" class="wellness-drink-form"><div class="field"><label for="wellnessDrinkAmount">Amount (${p.units==='oz'?'fl oz':'mL'})</label><input id="wellnessDrinkAmount" type="number" step="${p.units==='oz'?'0.1':'1'}" min="${p.units==='oz'?'0.1':'1'}" max="${p.units==='oz'?'67.6':'2000'}" value="${p.units==='oz'?'8':'250'}" required></div><div class="field"><label for="wellnessDrinkNote">Drink (optional)</label><input id="wellnessDrinkNote" maxlength="80" placeholder="Water, milk, tea…"></div><button type="submit" class="button-primary">＋ Log drink</button></form>
+    <div class="wellness-drinks">${drinks.length?drinks.map(x=>`<div class="wellness-drink-row"><span>${esc(x.note||'Drink')} · ${wellnessMlFormat(x.ml)}</span><button data-action="wellnessremove" data-id="${esc(x.id)}" type="button" class="fx-mini-button" aria-label="Remove recorded drink">Remove</button></div>`).join(''):'<p>No drinks logged for this date.</p>'}</div>
+    <div class="wellness-reference"><strong>Population hydration context</strong><span>${esc(wellnessFluidContext(p.age))}</span><small>These are averages from survey-based adequate-intake references, not minimums, maximums, or your personal fluid prescription. Water in food also counts toward total hydration. Weather, exercise, and health conditions change needs. ${p.climate==='hot'?'You selected frequent heat exposure; consider thirst, weather and any medical instructions.':''} Do not force fluids.</small></div></section>
+    <section class="wellness-card wellness-move"><div class="wellness-card-top"><span>🏃 Movement & strength</span></div><div class="wellness-statpair"><div><strong>${snapshot.sessions}</strong><small>completed workouts · 7 days</small></div><div><strong>${snapshot.cardioMinutes}</strong><small>logged cardio minutes · 7 days</small></div></div><p><strong>Age-group guidance:</strong> ${esc(wellnessActivityContext(p.age))}</p>${p.strengthLevel!=='unspecified'||p.cardioLevel!=='unspecified'?`<p class="wellness-small"><strong>Self-reported:</strong> ${p.strengthLevel!=='unspecified'?'Strength · '+esc(({starting:'Getting started',building:'Building a routine',experienced:'Experienced'})[p.strengthLevel]):''} ${p.cardioLevel!=='unspecified'?' · Cardio · '+esc(({starting:'Getting started',building:'Building endurance',comfortable:'Comfortable'})[p.cardioLevel]):''}. These are your descriptions, not performance ratings.</p>`:''}<p class="wellness-small">Recorded cardio counts only completed intervals with actual minutes; unlogged movement is not counted. Training should progress comfortably with recovery.</p><button type="button" data-action="wellnessfitness" class="button-secondary">Open Fitness →</button></section>
+    <section class="wellness-card wellness-sleep"><div class="wellness-card-top"><span>🌙 Sleep & recovery</span></div><h3>${esc(wellnessSleepContext(p.age))}</h3><p>${p.sleepHours!==null?`Your reported typical sleep: <strong>${p.sleepHours} hours</strong>. This is a self-report, not a sleep measurement.`:'You skipped the optional sleep question. You can add it to your profile later.'}</p><p>Allow time for rest and a consistent sleep schedule. A healthcare professional can help if sleep problems persist.</p></section>
+    <section class="wellness-card wellness-energy"><div class="wellness-card-top"><span>🍽 Energy context</span></div>${p.age<18?`<h3>Growing bodies need individualized support.</h3><p>For people under 18, this mode does <strong>not</strong> calculate calorie targets, body-shape scores, or weight-change prescriptions. Explore food variety and regular meals; a qualified clinician can advise on individual needs.</p>`:adult?`<h3>${adult.low.toLocaleString()}–${adult.high.toLocaleString()} kcal/day</h3><p>Illustrative <strong>adult maintenance-energy estimate</strong> using your optional inputs and a general adult formula. This is not an eating target, deficit, or limit and is not applied to Today.</p>`:`<h3>Adult estimate is optional.</h3><p>To see an illustrative adult maintenance range, add optional height, weight, and an equation coefficient in Edit profile. Gender identity is never used to determine that coefficient.</p>`}</section></div>`+
+    `<section class="wellness-sources"><h3>How these references were chosen</h3><p>Physical activity and sleep: CDC. Fluid context: National Academies observed beverage intake (water from food is not included in this journal). This mode is educational, and self-reported values may be incomplete.</p><p><a href="https://www.cdc.gov/physical-activity-basics/guidelines/" target="_blank" rel="noopener noreferrer">CDC activity guidelines ↗</a> · <a href="https://www.cdc.gov/sleep/about/" target="_blank" rel="noopener noreferrer">CDC sleep guidance ↗</a> · <a href="https://www.nationalacademies.org/read/10925/chapter/6" target="_blank" rel="noopener noreferrer">National Academies fluid references ↗</a> · <a href="./wellness.html" target="_blank" rel="noopener noreferrer">Health Improvement agreement ↗</a></p></section>`;
+  }
+  function wellnessSetup(){
+    const p=wellness.profile;
+    wellnessDraft=null;
+    const ages=p.age===null?'':p.age;
+    const measureUnits=p.age===null?health.unitSystem:p.unitSystem;
+    const hInches=p.heightCm===null?null:p.heightCm/2.54;
+    const feet=hInches===null?'':Math.floor(Math.round(hInches*10)/10/12);
+    const inches=hInches===null?'':oneDecimal(hInches-12*feet);
+    openModal(`<div class="modal-header"><h3 id="modalTitle">Health Improvement · profile</h3><button class="modal-close" data-action="close" aria-label="Close">×</button></div><p class="helper">Opt-in setup. Only age and activity are required. Other questions are optional and can be skipped. Nothing changes until you review the separate agreement.</p><form id="wellnessProfileForm" class="wellness-profile-form">
+      <div class="field-row"><div class="field"><label for="wellnessAge">Age (required · 13+)</label><input type="number" id="wellnessAge" min="13" max="120" step="1" inputmode="numeric" value="${ages}" required></div><div class="field"><label for="wellnessActivity">Usual activity level</label><select id="wellnessActivity">${[['sedentary','Mostly seated'],['light','Light movement'],['moderate','Moderately active'],['active','Very active'],['very-active','Highly active']].map(([id,label])=>`<option value="${id}" ${p.activity===id?'selected':''}>${label}</option>`).join('')}</select></div></div>
+      <div class="field-row"><div class="field"><label for="wellnessGender">Gender (optional)</label><select id="wellnessGender">${[['prefer-not','Prefer not to answer'],['woman','Woman'],['man','Man'],['nonbinary','Nonbinary'],['another','Another identity']].map(([id,label])=>`<option value="${id}" ${p.gender===id?'selected':''}>${label}</option>`).join('')}</select></div><div class="field"><label for="wellnessClimate">Typical conditions</label><select id="wellnessClimate"><option value="typical" ${p.climate==='typical'?'selected':''}>Mild / indoor</option><option value="hot" ${p.climate==='hot'?'selected':''}>Often hot outdoors</option><option value="variable" ${p.climate==='variable'?'selected':''}>Varies</option></select></div></div>
+      <fieldset class="wellness-goal-picker"><legend>What would you like to improve? (choose any)</legend>${Object.entries(WELLNESS_GOALS).map(([id,label])=>`<label><input type="checkbox" name="wellnessGoal" value="${id}" ${p.goals.includes(id)?'checked':''}> ${label}</label>`).join('')}</fieldset><div class="field-row"><div class="field"><label for="wellnessStrengthLevel">Strength experience (optional)</label><select id="wellnessStrengthLevel">${[['unspecified','Prefer not to answer'],['starting','Just starting'],['building','Building a routine'],['experienced','Experienced']].map(([k,label])=>`<option value="${k}" ${p.strengthLevel===k?'selected':''}>${label}</option>`).join('')}</select></div><div class="field"><label for="wellnessCardioLevel">Cardio comfort (optional)</label><select id="wellnessCardioLevel">${[['unspecified','Prefer not to answer'],['starting','Getting started'],['building','Building endurance'],['comfortable','Comfortable with sustained activity']].map(([k,label])=>`<option value="${k}" ${p.cardioLevel===k?'selected':''}>${label}</option>`).join('')}</select></div></div>
+      <div class="field-row"><div class="field"><label for="wellnessSleep">Usual hours of sleep (optional)</label><input type="number" id="wellnessSleep" inputmode="decimal" min="0" max="14" step="0.5" placeholder="Skip if unsure" value="${p.sleepHours??''}"></div><div class="field"><label for="wellnessUnits">Fluid log units</label><select id="wellnessUnits"><option value="ml" ${p.units==='ml'?'selected':''}>mL</option><option value="oz" ${p.units==='oz'?'selected':''}>fl oz</option></select></div></div>
+      <fieldset class="wellness-adult-fields" id="wellnessAdultFields"><legend>Optional adult-only energy estimate details</legend><p class="helper">Only for ages 18+. Height, weight, and a physiological coefficient are optional; gender identity is not used for calorie calculations. Estimates are not eating limits.</p><div class="field"><label for="wellnessMeasureUnits">Height & weight units</label><select id="wellnessMeasureUnits" data-current-units="${measureUnits}"><option value="metric" ${measureUnits==='metric'?'selected':''}>Centimeters & kilograms</option><option value="us" ${measureUnits==='us'?'selected':''}>Feet, inches & pounds</option></select></div><div id="wellnessMetricFields" ${measureUnits==='us'?'hidden':''}><div class="field-row"><div class="field"><label for="wellnessHeight">Height (cm)</label><input id="wellnessHeight" type="text" inputmode="decimal" data-health-decimal="1" value="${p.heightCm===null?'':oneDecimal(p.heightCm)}" placeholder="Optional"></div><div class="field"><label for="wellnessWeight">Weight (kg)</label><input id="wellnessWeight" type="text" inputmode="decimal" data-health-decimal="1" value="${p.weightKg===null?'':oneDecimal(p.weightKg)}" placeholder="Optional"></div></div></div><div id="wellnessUsFields" ${measureUnits!=='us'?'hidden':''}><div class="field-row"><div class="field"><label for="wellnessFeet">Feet</label><input id="wellnessFeet" type="text" inputmode="numeric" data-health-integer="1" value="${feet}" placeholder="ft"></div><div class="field"><label for="wellnessInches">Inches</label><input id="wellnessInches" type="text" inputmode="decimal" data-health-decimal="1" value="${inches}" placeholder="in"></div><div class="field"><label for="wellnessPounds">Weight (lb)</label><input id="wellnessPounds" type="text" inputmode="decimal" data-health-decimal="1" value="${p.weightKg===null?'':oneDecimal(p.weightKg*LB_PER_KG)}" placeholder="Optional"></div></div></div><div class="field"><label for="wellnessPhysiology">Adult equation parameter (optional)</label><select id="wellnessPhysiology"><option value="unspecified" ${p.physiology==='unspecified'?'selected':''}>Skip / no energy estimate</option><option value="male" ${p.physiology==='male'?'selected':''}>Male coefficient</option><option value="female" ${p.physiology==='female'?'selected':''}>Female coefficient</option></select></div></fieldset>
+      <p class="wellness-small">If you're under 18, no adult estimate will be calculated. No appearance/body-type assessment is made for any age.</p><div class="dialog-actions"><button type="button" class="button-secondary" data-action="close">Cancel</button><button type="submit" class="button-primary">Review agreement →</button></div></form>`);
+    wellnessAgeChanged();
+  }
+  function wellnessMeasureUnitsChanged(){
+    const box=document.getElementById('wellnessMeasureUnits');if(!box)return;
+    const old=box.dataset.currentUnits,next=box.value;if(old===next)return;
+    try{
+      if(old==='metric'){
+        const h=document.getElementById('wellnessHeight').value.trim(),w=document.getElementById('wellnessWeight').value.trim();
+        const cm=h===''?null:Number(h),kg=w===''?null:Number(w);
+        if((cm!==null&&(!Number.isFinite(cm)||cm<60||cm>260))||(kg!==null&&(!Number.isFinite(kg)||kg<10||kg>500)))throw Error('Check metric values before switching.');
+        if(cm!==null){const t=oneDecimal(cm/2.54),ft=Math.floor(Number(t)/12),inch=oneDecimal(Number(t)-ft*12);document.getElementById('wellnessFeet').value=String(ft);document.getElementById('wellnessInches').value=inch;}
+        else{document.getElementById('wellnessFeet').value='';document.getElementById('wellnessInches').value=''}
+        document.getElementById('wellnessPounds').value=kg===null?'':oneDecimal(kg*LB_PER_KG);
+      }else{
+        const rawFeet=document.getElementById('wellnessFeet').value.trim(),rawInch=document.getElementById('wellnessInches').value.trim(),rawLb=document.getElementById('wellnessPounds').value.trim();
+        const ft=rawFeet===''?null:Number(rawFeet),inch=rawInch===''?0:Number(rawInch),lb=rawLb===''?null:Number(rawLb);
+        if((ft!==null&&(!Number.isInteger(ft)||ft<0||ft>8))||!Number.isFinite(inch)||inch<0||inch>=12||(lb!==null&&(!Number.isFinite(lb)||lb<=0||lb>1200)))throw Error('Check feet, inches and pounds before switching.');
+        const cm=ft===null?null:(ft*12+inch)*2.54;
+        if(cm!==null&&(cm<60||cm>260))throw Error('Height must be equivalent to 60–260 cm.');
+        if(lb!==null&&(lb/LB_PER_KG<10||lb/LB_PER_KG>500))throw Error('Weight must be equivalent to 10–500 kg.');
+        document.getElementById('wellnessHeight').value=cm===null?'':oneDecimal(cm);
+        document.getElementById('wellnessWeight').value=lb===null?'':oneDecimal(lb/LB_PER_KG);
+      }
+      document.getElementById('wellnessMetricFields').hidden=next!=='metric';
+      document.getElementById('wellnessUsFields').hidden=next!=='us';box.dataset.currentUnits=next;
+    }catch(err){box.value=old;showToast(err.message||'Check measurement values.');}
+  }
+  function wellnessAgeChanged(){const age=Number(document.getElementById('wellnessAge')?.value);const el=document.getElementById('wellnessAdultFields');if(el)el.hidden=!Number.isInteger(age)||age<18;}
+  function wellnessProfileSubmit(){
+    const age=Number(document.getElementById('wellnessAge')?.value);
+    if(!Number.isInteger(age)||age<13||age>120){showToast('Health Improvement is available for ages 13 and up.');return}
+    const raw=(id)=>document.getElementById(id)?.value||'';
+    const sleep=raw('wellnessSleep');const hours=sleep.trim()===''?null:Number(sleep);
+    if(hours!==null&&(!Number.isFinite(hours)||hours<0||hours>14||Math.abs(hours*2-Math.round(hours*2))>1e-6)){showToast('Sleep hours must be between 0 and 14 in half-hour steps.');return}
+    const adult=age>=18;
+    const unitSystem=raw('wellnessMeasureUnits')==='us'?'us':'metric';
+    let height=null,weight=null;
+    if(adult){
+      if(unitSystem==='metric'){
+        height=raw('wellnessHeight')===''?null:Number(raw('wellnessHeight'));
+        weight=raw('wellnessWeight')===''?null:Number(raw('wellnessWeight'));
+      }else{
+        const feet=raw('wellnessFeet')===''?null:Number(raw('wellnessFeet'));
+        const inches=raw('wellnessInches')===''?0:Number(raw('wellnessInches'));
+        const pounds=raw('wellnessPounds')===''?null:Number(raw('wellnessPounds'));
+        if((feet!==null&&(!Number.isInteger(feet)||feet<0||feet>8))||!Number.isFinite(inches)||inches<0||inches>=12||(pounds!==null&&(!Number.isFinite(pounds)||pounds<1||pounds>1200))){showToast('Check optional feet, inches and pounds.');return}
+        height=feet===null?null:(feet*12+inches)*2.54;
+        weight=pounds===null?null:pounds/LB_PER_KG;
+      }
+    }
+    if((height!==null&&(!Number.isFinite(height)||height<60||height>260))||(weight!==null&&(!Number.isFinite(weight)||weight<10||weight>500))){showToast('Check optional adult height and weight.');return}
+    const goals=[...document.querySelectorAll('#wellnessProfileForm input[name="wellnessGoal"]:checked')].map(x=>x.value);
+    wellnessDraft={age,activity:raw('wellnessActivity'),gender:raw('wellnessGender'),goals:goals.length?goals:['overall'],strengthLevel:raw('wellnessStrengthLevel'),cardioLevel:raw('wellnessCardioLevel'),climate:raw('wellnessClimate'),sleepHours:hours,units:raw('wellnessUnits'),unitSystem,heightCm:height,weightKg:weight,physiology:adult?raw('wellnessPhysiology'):'unspecified'};
+    openModal(`<div class="modal-header"><h3 id="modalTitle">Health Improvement · agreement</h3><button class="modal-close" data-action="close" aria-label="Close">×</button></div>
+      <p class="helper">Review this additional agreement before enabling the mode. This is separate from the app-wide Privacy Policy and Medical Disclaimer.</p><div class="wellness-agreement"><h4>Your choices and privacy</h4><p>This feature stores your age, activity level, optional gender, goals, sleep estimate, and hydration log <strong>locally in this browser</strong>. Optional adult height, weight, and equation inputs are local too. The new records are included in EVERYTHING JSON backups, which are not encrypted. No account or server sync is provided.</p><h4>Limits of recommendations</h4><p>Fluid estimates are population context, not a minimum, maximum, or hydration diagnosis. Workout and sleep guidance is educational. Adult calorie estimates are optional, approximate maintenance-energy ranges—not eating targets. Users under 18 do not receive numeric calorie recommendations. This mode cannot determine medical needs.</p><p><a href="./wellness.html" target="_blank" rel="noopener noreferrer">Read the full Health Improvement agreement (v1.0) ↗</a></p>
+      <label class="wellness-confirm"><input type="checkbox" id="wellnessAgreePrivacy"> I understand what this mode stores and that exported backups may reveal sensitive information.</label><label class="wellness-confirm"><input type="checkbox" id="wellnessAgreeMedical"> I understand these are general estimates and not medical advice, nutrition prescriptions, or required quotas.</label></div>
+      <div class="dialog-actions"><button type="button" class="button-secondary" data-action="close">Cancel</button><button type="button" class="button-primary" data-action="wellnessaccept">Agree & enable mode</button></div>`);
+  }
+  function wellnessAccept(){if(!wellnessDraft){showToast('Start the profile setup first.');return}if(!document.getElementById('wellnessAgreePrivacy')?.checked||!document.getElementById('wellnessAgreeMedical')?.checked){showToast('Please read and confirm both acknowledgements.');return}
+    const next={...wellness,enabled:true,agreementVersion:WELLNESS_AGREEMENT_VERSION,acceptedAt:new Date().toISOString(),profile:wellnessDraft};
+    if(saveWellness(next,'Health Improvement enabled.')){wellnessDraft=null;wellnessScreen='wellness';closeModal();navigateView('insights');render();window.scrollTo(0,0)}
+  }
+  function wellnessSaveDrink(){if(!wellness.enabled)return;const raw=document.getElementById('wellnessDrinkAmount')?.value||'',value=Number(raw);const ml=wellness.profile.units==='oz'?Math.round(value*29.5735295625):Math.round(value);const note=(document.getElementById('wellnessDrinkNote')?.value||'').trim();const date=wellnessToday();
+    if(!raw||!Number.isFinite(value)||!Number.isInteger(ml)||ml<1||ml>2000){showToast('Enter a drink amount of up to 2,000 mL (about 67.6 fl oz).');return}
+    if(note.length>80){showToast('Keep the drink description below 80 characters.');return}
+    if(wellness.drinks.filter(x=>x.date===date).length>=50){showToast('Maximum 50 entries per day.');return}
+    saveWellness({...wellness,drinks:[...wellness.drinks,{id:'hyd'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),date,ml,note}]},'Drink logged. No fluid quota required.');
+  }
+
   function renderInsights(){
     const length=insightsWindow;
-    return heading('Training & nutrition insights.','Recorded trends, comparisons, and practical context from your journal.')+
+    if(wellnessScreen==='wellness')return renderWellness();
+    return heading('Training & nutrition insights.','Recorded trends, comparisons, and practical context from your journal.')+wellnessModeNav()+
       `<section class="insights-hero"><div class="insights-overline">✦ Tallysprig Intelligence · V8.1</div><h2>Analyze your recorded trends.</h2><p>Tallysprig calculates these insights <strong>on your device</strong> from logged workouts and foods. Results follow explicit rules, not a conversational AI model. No API, account, or internet connection is required for analysis.</p></section>`+
       `<div class="insights-filters" role="group" aria-label="Insights time window"><span class="insights-label">SHOW</span>${[7,28,90].map(n=>`<button type="button" data-action="insightswindow" data-days="${n}" aria-pressed="${insightsWindow===n}">${n} days</button>`).join('')}</div>`+
       `<div class="insights-filters" role="group" aria-label="Insights category"><span class="insights-label">TOPIC</span>${[['both','All'],['training','Training'],['nutrition','Nutrition']].map(([k,label])=>`<button type="button" data-action="insightsfocus" data-focus="${k}" aria-pressed="${insightsFocus===k}">${label}</button>`).join('')}</div>`+
       `<p class="insights-note">Window: ${esc(prettyDate(insightCutoff()))}–${esc(prettyDate(localISO(new Date())))}. Only saved records are analyzed. Blank actual results, unfinished workouts, and unlogged meals are excluded rather than interpreted as zero.</p>`+
       `${insightsFocus!=='nutrition'?`<section class="insights-section" id="insights-training"><div class="insights-section-head"><h2>${insightIcon('training')}Training insights</h2><span class="fx-pill">Completed workouts</span></div>${insightsFitness()}</section>`:''}`+
       `${insightsFocus!=='training'?`<section class="insights-section" id="insights-nutrition"><div class="insights-section-head"><h2>${insightIcon('nutrition')}Nutrition insights</h2><span class="fx-pill">Optional food log</span></div>${insightsNutrition()}</section>`:''}`+
-      `<div class="insights-footer"><strong>How it works:</strong> Tallysprig V8.3.9 uses explicit comparisons and category summaries, not machine-learning predictions or generative AI. Results change as you edit your journal. Personal records, meal details, and the optional health profile stay in your browser; this Insights feature does not transmit them anywhere. Food database estimates and user-entered workouts can be inaccurate. Results are descriptive, not dietary prescriptions or instructions to increase training. Follow applicable medical or dietary guidance. <a href="./medical.html" target="_blank" rel="noopener noreferrer">Read safety information ↗</a></div>`;
+      `<div class="insights-footer"><strong>How it works:</strong> Tallysprig V9.0 uses explicit comparisons and category summaries, not machine-learning predictions or generative AI. Results change as you edit your journal. Personal records, meal details, and the optional health profile stay in your browser; this Insights feature does not transmit them anywhere. Food database estimates and user-entered workouts can be inaccurate. Results are descriptive, not dietary prescriptions or instructions to increase training. Follow applicable medical or dietary guidance. <a href="./medical.html" target="_blank" rel="noopener noreferrer">Read safety information ↗</a></div>`;
   }
 
   function renderAbout(){
     let date=null;try{date=localStorage.getItem(LAST_BACKUP_KEY)||null}catch(_){}
     const backupText=date&&!isNaN(Date.parse(date))?new Date(date).toLocaleDateString():'No full backup recorded on this device';
-    return heading('Settings & your data.','Tallysprig V8.3.9 · Choose how your journal looks, manage backups, and review your documents.')+
+    return heading('Settings & your data.','Tallysprig V9.0 · Choose how your journal looks, manage backups, and review your documents.')+
     `<section class="data-panel ts-mode-panel" aria-label="App display mode"><h2>Display mode</h2><p>Choose your preferred interface. This setting affects presentation only; your journal and workouts stay the same.</p>
       <div class="ts-mode-grid" role="group" aria-label="Display mode">
         ${[['default','✦','Default','Bright dashboard, vibrant cards and playful effects. Recommended.'],['classic','▦','Classic','The original full-detail interface, without added motion.'],['simple','▤','Simple','Larger targets and tap-to-expand sections, especially in Fitness.']].map(([id,icon,name,desc])=>`<button type="button" class="ts-mode-choice ${prefs.uiMode===id?'selected':''}" data-action="setuimode" data-mode="${id}" aria-pressed="${prefs.uiMode===id}"><span class="ts-mode-icon" aria-hidden="true">${icon}</span><span><strong>${name}</strong><small>${desc}</small></span><span class="ts-mode-check" aria-hidden="true">${prefs.uiMode===id?'✓':''}</span></button>`).join('')}
-      </div><p class="data-detail">Default Mode is selected on new installations. Users of previous Simple Mode remain in Simple after updating. <strong>Current build: V8.3.9</strong></p>
+      </div><p class="data-detail">Default Mode is selected on new installations. Users of previous Simple Mode remain in Simple after updating. <strong>Current build: V9.0</strong></p>
       ${prefs.uiMode==='default'?`<div class="ts-demo-bar"><div><strong>See the effects in action</strong><span>Preview the button, pop-up, and expandable-panel animations.</span></div><button class="button-primary" type="button" data-action="previewdefault">Try Default effects ↗</button></div>`:''}</section>`+
     `<section class="data-panel" aria-label="Appearance settings"><h2>Appearance</h2><p>These settings apply on this device and do not change your food entries.</p>
     <div class="preference-row"><div><div class="preference-name">Today macro pie chart</div><div class="preference-description">Switch between the doughnut chart and four summary cards on Today. Currently controls ${prefs.healthMode?'Health Mode':'standard tracking'}; the other mode remembers its own display choice.</div></div><button type="button" class="pref-switch" role="switch" aria-checked="${isHealthChart()}" aria-label="Show macro pie chart on Today" data-action="togglemacro"><span class="pref-switch-knob" aria-hidden="true"></span></button></div>
@@ -2446,8 +2644,9 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
     <div class="preference-row"><div><div class="preference-name">Color theme</div><div class="preference-description">Choose light or dark mode for the entire app.</div></div></div>
     <div class="theme-options" role="group" aria-label="Color theme"><button type="button" class="theme-option" data-action="themelight" aria-pressed="${prefs.theme==='light'}">☀ Light</button><button type="button" class="theme-option" data-action="themedark" aria-pressed="${prefs.theme==='dark'}">☾ Dark</button></div>
     </section>`+
+    `<section class="data-panel wellness-settings-panel"><h2>♡ Health Improvement · optional</h2><p>An opt-in space for hydration journaling, goals for strength and stamina, sleep and movement guidance, and optional adult maintenance-energy context. It does not replace Health Mode or edit existing workouts.</p><div class="preference-row"><div><div class="preference-name">Health Improvement mode</div><div class="preference-description">${wellness.enabled?'Enabled · separate consent accepted':'Off by default · separate profile and agreement required'}. Profile and drink records stay on this device and are included in EVERYTHING JSON backups.</div></div><button type="button" class="pref-switch" role="switch" aria-checked="${wellness.enabled}" data-action="${wellness.enabled?'wellnessdisable':'wellnessstart'}" aria-label="${wellness.enabled?'Disable':'Set up'} Health Improvement"><span class="pref-switch-knob" aria-hidden="true"></span></button></div><div class="settings-actions"><button type="button" class="button-secondary" data-action="${wellness.enabled?'wellnessopen':'wellnessstart'}">${wellness.enabled?'Open Health Improvement →':'Set up Health Improvement →'}</button>${wellness.enabled?'<button type="button" class="button-secondary" data-action="wellnessstart">Edit profile</button>':''}</div><p class="data-detail">Gender is optional and is never treated as a physiological energy-equation input. People under 18 never receive numeric calorie targets here. <a href="./wellness.html" target="_blank" rel="noopener noreferrer">Read the additional agreement ↗</a></p></section>`+
     healthSettingsHtml()+
-    `<div class="data-panel"><h2>↗ EVERYTHING backup · JSON</h2><p><strong>This is the backup to use before updates or when switching phones.</strong> It includes all food dates (not only Today), custom foods, favorites, energy reference, macro settings, Health Mode profile, display mode and theme, Fitness history and planned workouts, Workout Bank templates, exercises and favorites, sound settings, optional activity-energy records, logging streaks and barcode product cache.</p><div class="settings-actions"><button class="button-primary" data-action="backupfull">⬇ Download EVERYTHING · JSON</button><button class="button-secondary" data-action="restorefull">⬆ Restore EVERYTHING · JSON</button></div><p class="data-detail">The file name begins <strong>tallysprig-EVERYTHING-backup</strong>. It is different from meal-only CSV. Restoring defaults to <strong>REPLACE</strong> so workouts, Bank templates and settings come back too. MERGE adds missing records and keeps existing settings.</p><p class="data-detail">Last full backup: ${esc(backupText)}. Only policy acknowledgments and temporary API lookup limits stay device-specific. A new device must acknowledge the Privacy Policy and Medical Disclaimer itself.</p><p class="data-detail"><strong>Privacy reminder:</strong> Anyone with a copy of your backup can read your food journal. Store it privately and do not upload it to a public GitHub repository.</p></div>`+
+    `<div class="data-panel"><h2>↗ EVERYTHING backup · JSON</h2><p><strong>This is the backup to use before updates or when switching phones.</strong> It includes all food dates (not only Today), custom foods, favorites, energy reference, macro settings, Health Mode profile, optional Health Improvement profile and drink records, display mode and theme, Fitness history and planned workouts, Workout Bank templates, exercises and favorites, sound settings, optional activity-energy records, logging streaks and barcode product cache.</p><div class="settings-actions"><button class="button-primary" data-action="backupfull">⬇ Download EVERYTHING · JSON</button><button class="button-secondary" data-action="restorefull">⬆ Restore EVERYTHING · JSON</button></div><p class="data-detail">The file name begins <strong>tallysprig-EVERYTHING-backup</strong>. It is different from meal-only CSV. Restoring defaults to <strong>REPLACE</strong> so workouts, Bank templates and settings come back too. MERGE adds missing records and keeps existing settings.</p><p class="data-detail">Last full backup: ${esc(backupText)}. Only policy acknowledgments and temporary API lookup limits stay device-specific. A new device must acknowledge the Privacy Policy and Medical Disclaimer itself.</p><p class="data-detail"><strong>Privacy reminder:</strong> Anyone with a copy of your backup can read your food journal. Store it privately and do not upload it to a public GitHub repository.</p></div>`+
     `<div class="data-panel"><h2>Documents & acknowledgement</h2><p>These documents can be read at any time. If either version changes, Tallysprig will request new acknowledgement before normal use resumes.</p><div class="legal-links"><a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy · v${PRIVACY_VERSION} ↗</a><a href="./medical.html" target="_blank" rel="noopener noreferrer">Medical Disclaimer · v${MEDICAL_VERSION} ↗</a></div><p class="data-detail">Your acknowledgment is stored on this device. It is not a server-verified signature.</p></div>`+
     `<div class="data-panel"><h2>Manage local storage</h2><p>Clearing this device's site data can permanently remove your food and workout logs, settings, and stored acknowledgement. Create a full backup before clearing anything.</p><div class="settings-actions"><button class="button-secondary" data-action="export">Export meals ONLY (CSV)</button><button class="button-secondary" data-action="import">Import meals CSV</button><button class="button-danger" data-action="deletealllocal">Delete all local Tallysprig data</button></div></div>`;
   }
@@ -2550,7 +2749,7 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
   }
   function render(){if(fxDrag)fxDragClear();document.getElementById('main-content').innerHTML=(view==='fitness'&&fxScreen!=='home'?'':viewBackBar())+(view==='today'?renderToday():view==='history'?renderHistory():view==='about'?renderAbout():view==='fitness'?renderFitness():view==='insights'?renderInsights():renderFoods());document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')});enhanceSimpleUI();renderQuick();centerButtonArrows(document)}
   function openModal(content){document.getElementById('modalDialog').innerHTML=content;centerButtonArrows(document.getElementById('modalDialog'));document.getElementById('modalBackdrop').classList.add('show');document.body.style.overflow='hidden';setTimeout(()=>document.querySelector('#modalDialog input,#modalDialog select,#modalDialog button')?.focus(),20)}
-  function closeModal(){barcodeRequestSeq++;stopScanner().catch(()=>{});document.getElementById('modalBackdrop').classList.remove('show');document.body.style.overflow='';chosenFood=null;editingEntryId=null;editingCustomId=null;pendingRemovalId=null;activeProduct=null}
+  function closeModal(){wellnessDraft=null;barcodeRequestSeq++;stopScanner().catch(()=>{});document.getElementById('modalBackdrop').classList.remove('show');document.body.style.overflow='';chosenFood=null;editingEntryId=null;editingCustomId=null;pendingRemovalId=null;activeProduct=null}
   function referenceModal(){
     openModal(`<div class="modal-header"><h3 id="modalTitle">Daily energy reference</h3><button class="modal-close" data-action="close" aria-label="Close">×</button></div><p class="helper" style="font-size:12px;margin:0 0 18px">Keep an optional reference number alongside your food log. It won’t restrict logging, show calories remaining, or change any meals. This setting appears on every date.</p><form id="referenceForm"><div class="field"><label for="referenceAmount">Daily reference (kcal)</label><input id="referenceAmount" type="number" inputmode="numeric" min="1" max="20000" step="1" placeholder="Enter an optional number" value="${store.energyReference??''}" required></div><div class="dialog-actions">${store.energyReference!==null?'<button type="button" class="button-secondary" data-action="clearreference">Clear</button>':''}<button type="button" class="button-secondary" data-action="close">Cancel</button><button type="submit" class="button-primary">Save reference</button></div></form>`);
   }
@@ -2893,16 +3092,16 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
   function currentBackupData(){
     return {entries:store.entries,customFoods:store.customFoods,favorites:store.favorites,
       energyReference:store.energyReference,preferences:normalizePrefs(prefs),health:normalizeHealth(health),
-      fitness:normalizeFitness(fitness),barcodeCache:readScannerCache()};
+      fitness:normalizeFitness(fitness),wellness:normalizeWellness(wellness),barcodeCache:readScannerCache()};
   }
   function backupSummary(d){
     const f=d.fitness||{};
-    return `${d.entries.length} meal entries, ${d.customFoods.length} custom foods, ${(f.sessions||[]).length} workouts, ${(f.bank||[]).length} Workout Bank templates, ${(f.energyEntries||[]).length} activity-energy entries, ${(f.customExercises||[]).length} custom exercises, and settings`;
+    return `${d.entries.length} meal entries, ${d.customFoods.length} custom foods, ${(f.sessions||[]).length} workouts, ${(f.bank||[]).length} Workout Bank templates, ${(f.energyEntries||[]).length} activity-energy entries, ${(f.customExercises||[]).length} custom exercises, and settings (including optional Health Improvement and drink entries)`;
   }
   function exportFullBackup(){
     try{
       const data=currentBackupData();
-      const payload={app:'Tallysprig',format:'tallysprig-backup',formatVersion:2,appVersion:'V8.3.9',exportedAt:new Date().toISOString(),data};
+      const payload={app:'Tallysprig',format:'tallysprig-backup',formatVersion:2,appVersion:'V9.0',exportedAt:new Date().toISOString(),data};
       verifyBackup(payload); // Never label a damaged or partial file as a full backup.
       const content=JSON.stringify(payload,null,2);
       if(content.length>10000000)throw Error('Full backup exceeds the 10 MB import limit. Nothing was downloaded.');
@@ -2924,6 +3123,7 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
     if(d.energyReference!==null&&!(Number.isInteger(d.energyReference)&&d.energyReference>0&&d.energyReference<=20000))throw Error('Invalid daily energy reference.');
     if(d.preferences!==undefined&&(d.preferences===null||typeof d.preferences!=='object'||Array.isArray(d.preferences)||typeof d.preferences.macroChart!=='boolean'||!['light','dark'].includes(d.preferences.theme)||('healthMode' in d.preferences&&typeof d.preferences.healthMode!=='boolean')||('healthMacroChart' in d.preferences&&typeof d.preferences.healthMacroChart!=='boolean')))throw Error('Backup contains invalid appearance settings.');
     if(d.fitness!==undefined)verifyFitness(d.fitness);
+    if(d.wellness!==undefined)verifyWellness(d.wellness);
     if(d.health!==undefined){
       const h=d.health,g=h?.goals;if(!h||typeof h!=='object'||Array.isArray(h)||!g||typeof g!=='object'||Array.isArray(g))throw Error('Backup has invalid health data.');
       const numeric=(n,lo,hi)=>n===null||(typeof n==='number'&&Number.isFinite(n)&&n>=lo&&n<=hi);
@@ -2946,7 +3146,7 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
     if(d.favorites.some(id=>!validText(id,90)))throw Error('Backup has an invalid favorite ID.');
     return {entries:d.entries,customFoods:d.customFoods,favorites:[...new Set(d.favorites)],energyReference:d.energyReference,
       preferences:d.preferences?normalizePrefs(d.preferences):null,health:d.health?normalizeHealth(d.health):null,
-      fitness:d.fitness?normalizeFitness(d.fitness):null,barcodeCache:d.barcodeCache===undefined?null:verifyScannerCache(d.barcodeCache)};
+      fitness:d.fitness?normalizeFitness(d.fitness):null,wellness:d.wellness?normalizeWellness(d.wellness):null,barcodeCache:d.barcodeCache===undefined?null:verifyScannerCache(d.barcodeCache)};
   }
   async function importFullBackup(file){
     try{
@@ -2955,15 +3155,15 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
       const incoming=verifyBackup(raw);
       const oldBackup=raw.formatVersion===1;
       const info=backupSummary(incoming);
-      const choice=prompt(`Valid ${oldBackup?'older':'complete'} Tallysprig JSON backup:\n${info}.\n\nREPLACE = restore ALL backed-up records, Workout Bank, Health Mode and settings (recommended for a new phone).\nMERGE = combine missing meals, workouts, Bank templates and favorites; keep existing settings when present.\n\nType REPLACE or MERGE. Cancel changes nothing.`, 'REPLACE');
+      const choice=prompt(`Valid ${oldBackup?'older':'complete'} Tallysprig JSON backup:\n${info}.\n\nREPLACE = restore ALL backed-up records, Workout Bank, Health Mode, optional Health Improvement, and settings (recommended for a new phone).\nMERGE = combine missing meals, workouts, Bank templates and favorites; keep existing settings when present.\n\nType REPLACE or MERGE. Cancel changes nothing.`, 'REPLACE');
       if(choice===null)return;
       const mode=choice.trim().toUpperCase();
       if(mode!=='MERGE'&&mode!=='REPLACE'){showToast('Enter REPLACE or MERGE. Nothing changed.');return;}
-      const legacyNotice=oldBackup?' This older backup may not contain Health Mode, workouts or settings; missing sections will be KEPT from this device.':'';
+      const legacyNotice=oldBackup?' This older backup may not contain Health Mode, Health Improvement, workouts or settings; missing sections will be KEPT from this device.':'';
       const question=mode==='REPLACE'?`Restore ALL categories from this backup? This will replace your currently saved meals, workouts, Workout Bank, and settings wherever present in the file.\n\n${info}.\n\n${legacyNotice}\n\nExisting records not in the backup may be lost. Make a NEW backup of this device first.`:`MERGE this backup into your existing app? Missing meals, workouts, Workout Bank templates and custom exercises will be added. Current settings take priority, unless no settings are saved yet.\n\n${legacyNotice}`;
       if(!confirm(question))return;
-      const {preferences:incomingPrefs,health:incomingHealth,fitness:incomingFitness,barcodeCache:incomingCache,...incomingJournal}=incoming;
-      const rawJournal=localStorage.getItem(KEY),rawPrefs=localStorage.getItem(PREF_KEY),rawHealth=localStorage.getItem(HEALTH_KEY),rawFitness=localStorage.getItem(FITNESS_KEY),rawCache=localStorage.getItem(OFF_CACHE_KEY);
+      const {preferences:incomingPrefs,health:incomingHealth,fitness:incomingFitness,wellness:incomingWellness,barcodeCache:incomingCache,...incomingJournal}=incoming;
+      const rawJournal=localStorage.getItem(KEY),rawPrefs=localStorage.getItem(PREF_KEY),rawHealth=localStorage.getItem(HEALTH_KEY),rawFitness=localStorage.getItem(FITNESS_KEY),rawWellness=localStorage.getItem(WELLNESS_KEY),rawCache=localStorage.getItem(OFF_CACHE_KEY);
       let next;
       if(mode==='REPLACE')next=incomingJournal;
       else{
@@ -2984,21 +3184,30 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
             energyEntries:[...new Map([...incomingFitness.energyEntries,...fitness.energyEntries].map(e=>[e.id,e])).values()]};
         }
       }
+      let nextWellness=wellness;
+      if(incomingWellness){
+        if(mode==='REPLACE'||rawWellness===null)nextWellness=incomingWellness;
+        else{
+          const logs=new Map(incomingWellness.drinks.map(x=>[x.id,x]));for(const d of wellness.drinks)logs.set(d.id,d);
+          nextWellness=normalizeWellness({...wellness,drinks:[...logs.values()]});
+        }
+      }
       let nextCache=null;
       if(incomingCache!==null){
         if(mode==='REPLACE'||rawCache===null)nextCache=incomingCache;
         else nextCache=Object.fromEntries([...Object.entries(incomingCache),...Object.entries(readScannerCache())].sort((a,b)=>b[1].date-a[1].date).slice(0,50));
       }
-      verifyBackup({app:'Tallysprig',format:'tallysprig-backup',formatVersion:2,data:{...next,preferences:nextPrefs,health:nextHealth,fitness:nextFitness,barcodeCache:nextCache??readScannerCache()}});
+      verifyBackup({app:'Tallysprig',format:'tallysprig-backup',formatVersion:2,data:{...next,preferences:nextPrefs,health:nextHealth,fitness:nextFitness,wellness:nextWellness,barcodeCache:nextCache??readScannerCache()}});
       // Write all keys as a unit; roll back their originals if one write fails.
-      const originals=[[KEY,rawJournal],[PREF_KEY,rawPrefs],[HEALTH_KEY,rawHealth],[FITNESS_KEY,rawFitness],[OFF_CACHE_KEY,rawCache]];
+      const originals=[[KEY,rawJournal],[PREF_KEY,rawPrefs],[HEALTH_KEY,rawHealth],[FITNESS_KEY,rawFitness],[WELLNESS_KEY,rawWellness],[OFF_CACHE_KEY,rawCache]];
       try{
         localStorage.setItem(KEY,JSON.stringify(next));
         localStorage.setItem(PREF_KEY,JSON.stringify(nextPrefs));
         localStorage.setItem(HEALTH_KEY,JSON.stringify(nextHealth));
         localStorage.setItem(FITNESS_KEY,JSON.stringify(nextFitness));
+        localStorage.setItem(WELLNESS_KEY,JSON.stringify(nextWellness));
         if(nextCache!==null)localStorage.setItem(OFF_CACHE_KEY,JSON.stringify(nextCache));
-        store=next;prefs=nextPrefs;health=nextHealth;fitness=nextFitness;fxScreen='home';fxEditingId=null;applyTheme();
+        store=next;prefs=nextPrefs;health=nextHealth;fitness=nextFitness;wellness=nextWellness;fxScreen='home';fxEditingId=null;applyTheme();
       }catch(e){
         for(const [key,value] of originals){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch(_){}}
         throw Error('Could not write the restored backup. Storage might be full; previous data was retained where possible.');
@@ -3008,11 +3217,11 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
     }catch(err){showToast(err instanceof SyntaxError?'This JSON file could not be read.':err?.message||'Restore failed.');}
   }
   function deleteAllLocalData(){
-    if(!confirm('Delete all Tallysprig data on this device, including saved meals, workouts, custom exercises, favorite exercises, foods, favorites, health profile, appearance settings, scanned cache, and policy acknowledgements? This cannot be undone. Back up first if you want to keep anything.'))return;
+    if(!confirm('Delete all Tallysprig data on this device, including saved meals, workouts, custom exercises, favorite exercises, foods, favorites, health and optional Health Improvement profiles, hydration logs, appearance settings, scanned cache, and policy acknowledgements? This cannot be undone. Back up first if you want to keep anything.'))return;
     const typed=prompt('Type DELETE to confirm permanent deletion of local Tallysprig data.','');
     if(typed!=='DELETE'){showToast('Nothing deleted.');return}
     try{
-      [KEY,PREF_KEY,HEALTH_KEY,FITNESS_KEY,OFF_CACHE_KEY,OFF_RATE_KEY,OFF_COOLDOWN_KEY,CONSENT_KEY,LAST_BACKUP_KEY].forEach(k=>localStorage.removeItem(k));
+      [KEY,PREF_KEY,HEALTH_KEY,FITNESS_KEY,WELLNESS_KEY,OFF_CACHE_KEY,OFF_RATE_KEY,OFF_COOLDOWN_KEY,CONSENT_KEY,LAST_BACKUP_KEY].forEach(k=>localStorage.removeItem(k));
       // Reload returns to agreement screen; no server account exists to delete.
       location.reload();
     }catch(e){showToast('Unable to clear local data in this browser.')}
@@ -3078,6 +3287,15 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
     if(btn.dataset.category){category=btn.dataset.category;render();return}
     const action=btn.dataset.action;
     if(action==='viewback'){goBackView();return}
+    if(action==='wellnesstab'){wellnessScreen=btn.dataset.target==='wellness'?'wellness':'trends';render();window.scrollTo({top:0,behavior:'smooth'});return}
+    if(action==='wellnessstart'){wellnessSetup();return}
+    if(action==='wellnessaccept'){wellnessAccept();return}
+    if(action==='wellnessdisable'){if(!confirm('Turn off Health Improvement? Your profile and drink records will be kept locally and can be re-enabled later.'))return;saveWellness({...wellness,enabled:false},'Health Improvement turned off. Saved data retained.');return}
+    if(action==='wellnessopen'){wellnessScreen='wellness';navigateView('insights');render();window.scrollTo(0,0);return}
+    if(action==='wellnessday'){const n=Number(btn.dataset.dir);if(n===-1||n===1){const next=addDays(wellnessToday(),n);if(next>localISO(new Date())){showToast('You can log drinks for today or earlier.');return}wellnessDate=next;render()}return}
+    if(action==='wellnessremove'){const row=wellness.drinks.find(x=>x.id===btn.dataset.id);if(row&&confirm('Remove this drink entry?'))saveWellness({...wellness,drinks:wellness.drinks.filter(x=>x.id!==row.id)},'Drink entry removed.');return}
+    if(action==='wellnessfitness'){navigateView('fitness');fxResetNavigation();render();window.scrollTo(0,0);return}
+
     if(action==='insightswindow'){const days=Number(btn.dataset.days);if([7,28,90].includes(days)){insightsWindow=days;render()}return}
     if(action==='insightsfocus'){if(['both','training','nutrition'].includes(btn.dataset.focus)){insightsFocus=btn.dataset.focus;render()}return}
     if(action.startsWith('fx')){onFitnessAction(action,btn);return}
@@ -3147,9 +3365,9 @@ html[data-theme="dark"] #modalDialog .fx-bank-comment-item small{color:#b3d1c2!i
   document.addEventListener('click',onClick);
   document.getElementById('importBackupFile').addEventListener('change',e=>{const f=e.target.files?.[0];e.target.value='';if(f&&consentOk)importFullBackup(f)});
   document.getElementById('importCsvFile').addEventListener('change',e=>{const f=e.target.files?.[0];e.target.value='';if(f)importCSV(f)});
-  document.addEventListener('input',e=>{if(e.target.matches('[data-health-decimal],[data-health-integer]')){const fixed=sanitizeHealthNumber(e.target.value,e.target.hasAttribute('data-health-integer'));if(e.target.value!==fixed)e.target.value=fixed;}if(e.target.matches('[data-fx-field]')){onFitnessInput(e.target)}else if(e.target.id==='fxExerciseSearch'){fxSearch=e.target.value;refreshExerciseResults()}else if(e.target.id==='quantity'){updatePreview()}else if(e.target.id==='quickSearch'){quickQuery=e.target.value;renderQuick()}else if(e.target.id==='librarySearch'){const pos=e.target.selectionStart;libQuery=e.target.value;const grid=document.querySelector('.library-grid');const temp=document.createElement('div');temp.innerHTML=renderFoods();grid.innerHTML=temp.querySelector('.library-grid').innerHTML;e.target.focus();try{e.target.setSelectionRange(pos,pos)}catch(_){}}});
-  document.addEventListener('submit',e=>{if(e.target.id==='fxEnergyForm'){e.preventDefault();saveActivityEnergyForm()}else if(e.target.id==='fxExerciseForm'){e.preventDefault();saveFitnessExerciseForm()}else if(e.target.id==='healthProfileForm'){e.preventDefault();saveHealthForm()}else if(e.target.id==='customForm'){e.preventDefault();saveCustom()}else if(e.target.id==='referenceForm'){e.preventDefault();saveReference()}else if(e.target.id==='barcodeForm'){e.preventDefault();lookupBarcode(document.getElementById('barcodeInput')?.value)}else if(e.target.id==='productReviewForm'){e.preventDefault();logReviewedProduct()}});
-  document.addEventListener('change',e=>{if(e.target.id==='healthUnits'){changeHealthDisplayUnits(e.target);return}if(e.target.matches('[data-action="fxprsoundtoggle"]')){fitness.prSound=e.target.checked;saveFitness();if(fitness.prSound)fxPrepareAudio();showToast('Personal-best sound '+(fitness.prSound?'enabled.':'disabled.'));return}if(e.target.matches('[data-action="fxrestsoundtoggle"]')){fitness.restSound=e.target.checked;saveFitness();if(fitness.restSound)fxPrepareAudio();showToast('Rest-timer sound '+(fitness.restSound?'enabled.':'disabled.'));return}if(e.target.matches('[data-action="fxprtoggle"]')){fitness.prCelebrations=e.target.checked;saveFitness();showToast('Personal-best celebrations '+(fitness.prCelebrations?'enabled.':'disabled.'));return}if(e.target.matches('[data-fx-field]'))onFitnessInput(e.target);if(e.target.id==='fxHistoryDate'){fxHistoryDate=e.target.value;render();}});
+  document.addEventListener('input',e=>{if(e.target.id==='wellnessAge')wellnessAgeChanged();if(e.target.matches('[data-health-decimal],[data-health-integer]')){const fixed=sanitizeHealthNumber(e.target.value,e.target.hasAttribute('data-health-integer'));if(e.target.value!==fixed)e.target.value=fixed;}if(e.target.matches('[data-fx-field]')){onFitnessInput(e.target)}else if(e.target.id==='fxExerciseSearch'){fxSearch=e.target.value;refreshExerciseResults()}else if(e.target.id==='quantity'){updatePreview()}else if(e.target.id==='quickSearch'){quickQuery=e.target.value;renderQuick()}else if(e.target.id==='librarySearch'){const pos=e.target.selectionStart;libQuery=e.target.value;const grid=document.querySelector('.library-grid');const temp=document.createElement('div');temp.innerHTML=renderFoods();grid.innerHTML=temp.querySelector('.library-grid').innerHTML;e.target.focus();try{e.target.setSelectionRange(pos,pos)}catch(_){}}});
+  document.addEventListener('submit',e=>{if(e.target.id==='fxEnergyForm'){e.preventDefault();saveActivityEnergyForm()}else if(e.target.id==='fxExerciseForm'){e.preventDefault();saveFitnessExerciseForm()}else if(e.target.id==='healthProfileForm'){e.preventDefault();saveHealthForm()}else if(e.target.id==='wellnessProfileForm'){e.preventDefault();wellnessProfileSubmit()}else if(e.target.id==='wellnessDrinkForm'){e.preventDefault();wellnessSaveDrink()}else if(e.target.id==='customForm'){e.preventDefault();saveCustom()}else if(e.target.id==='referenceForm'){e.preventDefault();saveReference()}else if(e.target.id==='barcodeForm'){e.preventDefault();lookupBarcode(document.getElementById('barcodeInput')?.value)}else if(e.target.id==='productReviewForm'){e.preventDefault();logReviewedProduct()}});
+  document.addEventListener('change',e=>{if(e.target.id==='wellnessAge'){wellnessAgeChanged();return}if(e.target.id==='wellnessMeasureUnits'){wellnessMeasureUnitsChanged();return}if(e.target.id==='healthUnits'){changeHealthDisplayUnits(e.target);return}if(e.target.matches('[data-action="fxprsoundtoggle"]')){fitness.prSound=e.target.checked;saveFitness();if(fitness.prSound)fxPrepareAudio();showToast('Personal-best sound '+(fitness.prSound?'enabled.':'disabled.'));return}if(e.target.matches('[data-action="fxrestsoundtoggle"]')){fitness.restSound=e.target.checked;saveFitness();if(fitness.restSound)fxPrepareAudio();showToast('Rest-timer sound '+(fitness.restSound?'enabled.':'disabled.'));return}if(e.target.matches('[data-action="fxprtoggle"]')){fitness.prCelebrations=e.target.checked;saveFitness();showToast('Personal-best celebrations '+(fitness.prCelebrations?'enabled.':'disabled.'));return}if(e.target.matches('[data-fx-field]'))onFitnessInput(e.target);if(e.target.id==='fxHistoryDate'){fxHistoryDate=e.target.value;render();}});
   document.getElementById('modalBackdrop').addEventListener('change',e=>{if(e.target.id==='barcodeImageFile'){const f=e.target.files?.[0];e.target.value='';if(f)scanImage(f)}});
   document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('streakBackdrop')?.classList.contains('show'))closeStreakCelebration();else closeModal()}});

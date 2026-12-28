@@ -1,3 +1,13 @@
+Tallysprig V9.0 — Health Improvement (cumulative from V8.3.9)
+
+- Optional local-only Health Improvement profile and consent
+- Age-appropriate movement, hydration and sleep guidance
+- Drink journal, weekly workout snapshot, and optional adult maintenance-energy context
+- EVERYTHING full JSON backup includes the new wellness profile and fluid entries
+- All V8.3.9 nutrition, Fitness, Workout Bank, comments, and navigation remain.
+- Upload FILES INSIDE this ZIP to GitHub repo ROOT, not the ZIP or enclosing folder.
+- Back up before deploying; do not clear existing app storage.
+
 TALLYSPRIG V8.3.9 — FITNESS NAVIGATION VISIBILITY FIX
 
 On Fitness, Workout Bank / History / Exercises each have a Back button ABOVE the section tabs. In V8.3.8, changing sections retained scroll position and sometimes hid the button offscreen. Now all Fitness screen transitions (including saving to Workout Bank) scroll to the section header, so the Back button is visible at the top. The Workout Bank tabs are still present as shortcuts; no back buttons were removed. Styling and data are unchanged.
