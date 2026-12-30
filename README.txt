@@ -1,4 +1,7 @@
-Tallysprig V9.0 — Health Improvement (cumulative from V8.3.9)
+Tallysprig V9.1 — nightly Sleep Log and clearer calculated adult energy context.
+Includes all V9.0 features and data compatibility; new privacy v2.2 / wellness agreement v1.1 are required.
+
+Tallysprig V9.1 — Health Improvement (cumulative from V8.3.9)
 
 - Optional local-only Health Improvement profile and consent
 - Age-appropriate movement, hydration and sleep guidance
